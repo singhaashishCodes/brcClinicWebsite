@@ -2,10 +2,19 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useSelector } from "react-redux";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const cartItems = useSelector((state: { cart: { items: { quantity: number }[] } }) => state.cart.items );
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -21,16 +30,19 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-5 lg:px-2">
         <div className="flex items-center justify-between h-20">
 
-          {/* LEFT - IMAGE LOGO ONLY */}
+          {/* LOGO */}
           <Link href="/" className="flex items-center shrink-0">
-            <img
+            <Image
               src="/assets/logo.png"
               alt="DR BRC CLINIC"
+              width={180}
+              height={60}
+              priority
               className="h-10 w-auto object-contain"
             />
           </Link>
 
-          {/* CENTER - DESKTOP NAVIGATION */}
+          {/* DESKTOP NAVIGATION */}
           <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
@@ -39,15 +51,33 @@ export default function Navbar() {
                 className="relative text-sm font-semibold text-gray-600 hover:text-blue-600 transition duration-300 group py-2"
               >
                 {link.name}
-                <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 rounded-full group-hover:w-full transition-all duration-300"></span>
+
+                <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 rounded-full group-hover:w-full transition-all duration-300" />
               </Link>
             ))}
           </div>
 
-          {/* RIGHT - APPOINTMENT BUTTON */}
-          <div className="hidden lg:block shrink-0">
+          {/* RIGHT ACTIONS */}
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
+
+            {/* CART ICON */}
             <Link
-              href="/appointment"
+              href="/cart"
+              aria-label={`Shopping cart with ${cartCount} items`}
+              className="relative flex items-center justify-center text-blue-900 hover:text-blue-600 transition"
+            >
+              <span className="text-2xl">🛒</span>
+
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-teal-600 text-white text-[10px] font-bold">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* APPOINTMENT */}
+            <Link
+              href="/services/1"
               className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition duration-300"
             >
               Book Appointment
@@ -55,20 +85,44 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* MOBILE MENU BUTTON */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden text-blue-900 text-3xl focus:outline-none"
-            aria-label="Toggle navigation menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? "×" : "☰"}
-          </button>
+          {/* MOBILE ACTIONS */}
+          <div className="lg:hidden flex items-center gap-5">
+
+            {/* MOBILE CART */}
+            <Link
+              href="/cart"
+              aria-label={`Shopping cart with ${cartCount} items`}
+              className="relative text-2xl text-blue-900"
+            >
+              🛒
+
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-teal-600 text-white text-[10px] font-bold">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* MOBILE MENU BUTTON */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="text-blue-900 text-3xl focus:outline-none"
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+            >
+              {menuOpen ? "×" : "☰"}
+            </button>
+          </div>
         </div>
 
         {/* MOBILE NAVIGATION */}
         {menuOpen && (
-          <div className="lg:hidden border-t border-gray-100 py-5 space-y-4">
+          <div
+            id="mobile-navigation"
+            className="lg:hidden border-t border-gray-100 py-5 space-y-4"
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -79,6 +133,17 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+
+            <Link
+              href="/cart"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between text-blue-800 font-semibold py-2"
+            >
+              Shopping Cart
+              <span className="bg-teal-50 text-teal-700 px-3 py-1 rounded-full text-xs">
+                {cartCount} Items
+              </span>
+            </Link>
 
             <Link
               href="/appointment"

@@ -1,11 +1,17 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/app/libs/redux/features/cart/cartSlice";
 
 const products = [
   {
+    id: "detox-kadha",
     name: "Detox Kadha",
     subtitle: "Traditional Herbal Wellness",
+    price: 70, // Replace with actual selling price
     image: "/assets/kadha.jpeg",
     description:
       "A blend of traditional Indian herbs and spices for your daily wellness routine.",
@@ -14,8 +20,10 @@ const products = [
     label: "HERBAL WELLNESS",
   },
   {
+    id: "neem-powder",
     name: "Neem Leaves Powder",
     subtitle: "Nature's Traditional Goodness",
+    price: 900, // Replace with actual selling price
     image: "/assets/neem.jpeg",
     description:
       "Premium neem leaf powder inspired by traditional Ayurvedic practices.",
@@ -26,6 +34,21 @@ const products = [
 ];
 
 export default function OurProducts() {
+  const dispatch = useDispatch();
+
+  const handleAddToCart = (product: (typeof products)[number]) => {
+    if (product.price <= 0) return;
+
+    dispatch(
+      addToCart({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+      })
+    );
+  };
+
   return (
     <section className="py-10 px-5 bg-gradient-to-b from-white to-blue-50/60">
       <div className="max-w-7xl mx-auto">
@@ -49,7 +72,7 @@ export default function OurProducts() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {products.map((product) => (
             <div
-              key={product.name}
+              key={product.id}
               className="group bg-white rounded-2xl overflow-hidden border border-gray-300 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               {/* IMAGE */}
@@ -93,13 +116,32 @@ export default function OurProducts() {
                   ))}
                 </div>
 
-                {/* BUTTON */}
-                <Link
-                  href={product.link}
-                  className="mt-5 flex items-center justify-center gap-2 w-full bg-blue-600 text-white py-3 rounded-xl text-sm font-bold hover:bg-teal-700 transition-all duration-300"
-                >
-                  Explore Product →
-                </Link>
+                {/* PRICE */}
+                {product.price > 0 && (
+                  <p className="text-blue-950 font-bold text-lg mt-4">
+                    ₹{product.price.toLocaleString("en-IN")}
+                  </p>
+                )}
+
+                {/* ACTION BUTTONS */}
+                <div className="grid grid-cols-2 gap-3 mt-5">
+                  <Link
+                    href={product.link}
+                    className="flex items-center justify-center bg-blue-50 text-blue-800 border border-blue-200 py-3 rounded-xl text-xs sm:text-sm font-bold hover:bg-blue-100 transition"
+                  >
+                    Explore Product
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(product)}
+                    disabled={product.price <= 0}
+                    className="flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-xl text-xs sm:text-sm font-bold hover:bg-teal-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <span>🛒</span>
+                    Add to Cart
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -114,7 +156,6 @@ export default function OurProducts() {
             View All Products →
           </Link>
         </div>
-
       </div>
     </section>
   );

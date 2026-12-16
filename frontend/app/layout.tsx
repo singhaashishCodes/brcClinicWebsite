@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/utils/navbar";
 import Footer from "./components/utils/footer";
+import ReduxProvider from "../app/libs/provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <ReduxProvider>
+          <Navbar />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </ReduxProvider>
       </body>
     </html>
   );

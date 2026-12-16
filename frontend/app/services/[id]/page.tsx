@@ -1,4 +1,6 @@
 
+import ServiceAppointmentButton from "@/app/components/utils/ServiceAppointmentButton";
+import PlanPaymentButton from "@/app/components/utils/PlanPaymentButton";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,10 +39,10 @@ const services = {
 };
 
 const carePlans = [
-  { name: "Starter Care Plan", duration: "15 Days", price: "₹4,000" },
-  { name: "Guided Care Plan", duration: "30 Days", price: "₹7,500" },
-  { name: "Mid Care Plan", duration: "60 Days", price: "₹13,000" },
-  { name: "Complete Care Plan", duration: "90 Days", price: "₹18,000", featured: true },
+  { planId: "starter", name: "Starter Care Plan", duration: "15 Days", price: "₹4,000" },
+  { planId: "guided", name: "Guided Care Plan", duration: "30 Days", price: "₹7,500" },
+  { planId: "mid", name: "Mid Care Plan", duration: "60 Days", price: "₹13,000" },
+  { planId: "complete", name: "Complete Care Plan", duration: "90 Days", price: "₹18,000", featured: true },
 ];
 
 const homeSteps = [
@@ -150,12 +152,7 @@ export default async function ServicePage({
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                href="/appointment"
-                className="rounded-full bg-white px-8 py-4 font-bold text-[#102D50] shadow-lg transition hover:-translate-y-1 hover:bg-cyan-100"
-              >
-                {service.button} →
-              </Link>
+             <ServiceAppointmentButton label={service.button} />
 
               <Link
                href="https://wa.me/9256779372"
@@ -247,16 +244,12 @@ export default async function ServicePage({
                       {plan.price}
                     </p>
 
-                    <Link
-                      href="/appointment"
-                      className={`mt-7 block rounded-full px-5 py-3 text-center text-sm font-bold transition ${
-                        plan.featured
-                          ? "bg-blue-600 text-white hover:bg-blue-700"
-                          : "bg-[#102D50] text-white hover:bg-blue-700"
-                      }`}
-                    >
-                      Select Plan →
-                    </Link>
+                    <PlanPaymentButton
+                      planId={plan.planId}
+                      planName={plan.name}
+                      planPrice={plan.price}
+                      featured={Boolean(plan.featured)}
+                    />
                   </div>
                 ))}
               </div>

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import FAQAccordion from "@/app/components/FAQAccordion";
 
 const therapyDetails: Record<
   string,
@@ -14,6 +15,18 @@ const therapyDetails: Record<
       heading: string;
       paragraphs?: string[];
       points?: string[];
+      note?: string;
+      subsections?: {
+        heading: string;
+        subheading?: string;
+        subheading2?: string;
+        paragraphs?: string[];
+        description?: string;
+        description2?: string;
+        points?: string[];
+        points2?: string[];
+        note?: string;
+      }[];
     }[];
   }
 > = {
@@ -160,116 +173,244 @@ ayurveda: {
   },
 
  
+
 "dip-diet": {
   title: "DIP Diet",
   subtitle: "Disciplined and Intelligent Person's Diet",
   image: "/assets/diet.jpeg",
   intro:
-    "The DIP Diet, introduced by Dr. Biswaroop Roy Chowdhury, is a dietary approach that focuses on fresh, natural and minimally processed foods. It emphasizes seasonal fruits, raw vegetables, salads, nuts, seeds and simple homemade vegetarian meals.",
+    "The DIP Diet, also known as the Disciplined and Intelligent Person's Diet, is a dietary approach introduced by Dr. Biswaroop Roy Chowdhury. It focuses on incorporating fresh, natural, and minimally processed foods into everyday meals.",
   sections: [
     {
       heading: "What Is the DIP Diet?",
       paragraphs: [
+        "The DIP Diet, also known as the Disciplined and Intelligent Person's Diet, is a dietary approach introduced by Dr. Biswaroop Roy Chowdhury. It focuses on incorporating fresh, natural, and minimally processed foods into everyday meals.",
+        "The approach gives importance to seasonal fruits, raw vegetables, salads, nuts, seeds, and simple home-cooked vegetarian meals. It encourages mindful eating, appropriate meal portions, and healthier food choices.",
         "The primary idea behind the DIP Diet is to make nutritious eating a simple and consistent part of daily life.",
-        "The approach encourages mindful eating, appropriate meal portions and healthier food choices.",
       ],
     },
     {
       heading: "Why Is Balanced Nutrition Important?",
       paragraphs: [
-        "Our bodies require carbohydrates, proteins, healthy fats, vitamins, minerals and fibre to function properly.",
-        "A balanced eating pattern supports energy levels, digestion, immunity, muscle maintenance and overall well-being. Choosing a variety of whole foods can improve overall dietary quality.",
+        "Our bodies require a combination of essential nutrients to function properly. These include carbohydrates, proteins, healthy fats, vitamins, minerals, and fibre.",
+        "A balanced eating pattern supports energy levels, digestion, immunity, muscle maintenance, and overall well-being.",
+        "Regular consumption of highly processed foods and excessive added sugar may negatively affect health. Choosing a variety of whole foods can help improve overall dietary quality and support long-term wellness.",
       ],
     },
     {
       heading: "Step-by-Step DIP Diet Chart",
       paragraphs: [
-        "The DIP Diet follows a structured meal pattern that gives importance to fruits and vegetables before the main meal. The following schedule describes the Dr. BRC approach.",
+        "The DIP Diet follows a structured meal pattern that gives importance to fruits and vegetables before the main meal.",
+        "Below is an overview of the dietary schedule described in the Dr. BRC approach.",
       ],
-      points: [
-        "Breakfast (7:00 AM – 9:00 AM): Plate 1 – Include 3–5 varieties of seasonal fruits. Suggested quantity: body weight in kg × 10 grams. Example: 50 kg × 10 = approximately 500 grams.",
-        "Breakfast Plate 2: Choose a simple homemade meal such as vegetable poha, daliya, upma or other homemade millet recipes.",
-        "Lunch (1:00 PM – 2:00 PM): Plate 1 – Include 3–5 varieties of seasonal raw vegetables. Suggested quantity: body weight in kg × 5 grams. Example: 50 kg × 5 = approximately 250 grams.",
-        "Lunch Plate 2: Choose a simple homemade vegetarian meal such as dal and rice, chapati with vegetables, vegetable khichdi, dhokla or daliya.",
-        "Dinner (preferably before sunset): Include 3–5 varieties of seasonal fruits and vegetables. The approach describes approximately 10 grams per kg of body weight without a regular dinner, or 5 grams per kg when having dinner.",
-        "Dinner Plate 2: Homemade vegetable soup may be included. The described approach suggests eating it immediately after Plate 1, without a gap.",
+      subsections: [
+        {
+          heading: "1. Breakfast (7:00 AM – 9:00 AM)",
+          subheading: "Plate 1: Seasonal Fruits",
+          points: [
+            "Include 3–5 varieties of seasonal fruits.",
+            "Suggested quantity: Body weight (in kg) × 10 grams.",
+            "Example: A person weighing 50 kg would consume approximately 500 grams of fruit.",
+          ],
+          subheading2: "Plate 2: Main Breakfast",
+          description:
+            "Choose a simple homemade meal or millet-based preparation, such as:",
+          points2: [
+            "Vegetable poha",
+            "Daliya",
+            "Upma",
+            "Other homemade millet recipes",
+          ],
+        },
+        {
+          heading: "2. Lunch (1:00 PM – 2:00 PM)",
+          subheading: "Plate 1: Fresh Vegetable Salad",
+          points: [
+            "Include 3–5 varieties of seasonal vegetables.",
+            "Suggested quantity: Body weight (in kg) × 5 grams.",
+            "Example: For a person weighing 50 kg, the suggested quantity is approximately 250 grams.",
+            "Vegetable options may include cucumber, carrot, tomato, radish, and other seasonal vegetables.",
+          ],
+          subheading2: "Plate 2: Main Lunch",
+          description:
+            "Choose a simple homemade vegetarian meal, such as:",
+          points2: [
+            "Dal and rice",
+            "Chapati with vegetables",
+            "Vegetable khichdi",
+            "Dhokla",
+            "Daliya",
+          ],
+        },
+        {
+          heading: "3. Dinner (Preferably Before Sunset)",
+          paragraphs: [
+            "The DIP Diet approach recommends having dinner early in the evening.",
+          ],
+          subheading: "Plate 1: Fruits and Vegetables",
+          description:
+            "The suggested quantities depend on the dinner pattern:",
+           points: [
+            "Include 3–5 varieties of seasonal vegetables.",
+            "Suggested quantity: Body weight (in kg) × 5 grams.",
+            "Example: For a person weighing 50 kg, the suggested quantity is approximately 250 grams.",
+            "Vegetable options may include cucumber, carrot, tomato, radish, and other seasonal vegetables.",
+          ],
+          subheading2: "Plate 2: Homemade Vegetable Soup",
+          description2:
+            "A simple homemade vegetable soup can be included as the second part of the meal.",
+              points2: [
+            "Dal and rice",
+            "Chapati with vegetables",
+            "Vegetable khichdi",
+            "Dhokla",
+            "Daliya",
+          ],
+          note:
+            "Important: The prescribed approach suggests eating Plate 2 immediately after finishing Plate 1, without a gap.",
+        },
       ],
+      note:
+        "Note: These quantities and meal timings describe the DIP Diet approach and are not universal nutritional requirements. Individual dietary needs vary.",
     },
     {
-      heading: "Why Does the DIP Diet Emphasize Fruits and Vegetables?",
+      heading:
+        "Why Does the DIP Diet Emphasize Fruits and Vegetables Before Meals?",
+      paragraphs: [
+        "An important feature of this dietary approach is eating raw fruits and vegetables before the main meal.",
+        "Some reasons for including them are:",
+      ],
       points: [
-        "Rich in Essential Nutrients: Fresh produce provides vitamins, minerals, antioxidants and beneficial plant compounds.",
-        "Supports Digestive Health: Dietary fibre supports regular bowel movements and digestive health.",
-        "Helps With Portion Awareness: Fibre-rich foods may promote fullness and help with overall food intake.",
-        "Supports Cardiovascular Health: Some vegetables contain natural dietary nitrates that are involved in blood vessel function.",
-        "Adds Variety: Different seasonal fruits and vegetables provide a wider range of nutrients.",
+        "1. Rich in Essential Nutrients: Fresh produce provides vitamins, minerals, antioxidants, and other beneficial plant compounds.",
+        "2. Supports Digestive Health: Fruits and vegetables contain dietary fibre, which supports regular bowel movements and digestive health.",
+        "3. Helps With Portion Awareness: Starting a meal with fibre-rich foods may help promote fullness and make it easier to manage overall food intake.",
+        "4. Supports Cardiovascular Health: Some vegetables contain natural dietary nitrates, which the body can convert into nitric oxide. Nitric oxide plays a role in regulating blood vessel function.",
+        "5. Adds Variety to Everyday Meals: Eating different seasonal fruits and vegetables introduces a wider range of nutrients into the daily diet.",
       ],
     },
     {
       heading: "How to Begin Following the DIP Diet",
-      points: [
-        "Start your morning with a variety of seasonal fruits such as apple, papaya, banana, orange, guava, watermelon and seasonal berries.",
-        "Include raw vegetables before main meals, such as cucumber, carrot, tomato, beetroot, radish and seasonal leafy vegetables. Wash vegetables properly.",
-        "Prefer simple homemade vegetarian meals such as dal, rice, chapati, seasonal vegetables, khichdi and millet-based dishes.",
-        "Maintain a consistent meal schedule and consider an early dinner where suitable for your routine and nutritional needs.",
+      subsections: [
+        {
+          heading: "Start Your Morning With Seasonal Fruits",
+          paragraphs: [
+            "The DIP Diet recommends beginning the day with fresh fruits. Different varieties can provide fibre, vitamins, minerals, and hydration.",
+            "Some suitable options include:",
+          ],
+          points: [
+            "Apple",
+            "Papaya",
+            "Banana",
+            "Orange",
+            "Guava",
+            "Watermelon",
+            "Seasonal berries",
+            "Try to include different varieties rather than depending on only one fruit.",
+          ],
+        },
+        {
+          heading: "Include Raw Vegetables Before Main Meals",
+          paragraphs: [
+            "Fresh salads are an important part of the DIP Diet pattern.",
+            "You can prepare a colourful salad using:",
+          ],
+          points: [
+            "Cucumber",
+            "Carrot",
+            "Tomato",
+            "Beetroot",
+            "Radish",
+            "Seasonal leafy vegetables",
+            "Wash vegetables properly before consumption.",
+          ],
+        },
+        {
+          heading: "Prefer Simple Homemade Meals",
+          paragraphs: [
+            "For lunch and dinner, the approach focuses on uncomplicated vegetarian preparations.",
+            "Homemade meals can include dal, rice, chapati, seasonal vegetables, khichdi, and millet-based dishes.",
+            "Try to limit excessive oil, deep-fried foods, and heavily processed ingredients.",
+          ],
+        },
+        {
+          heading: "Maintain an Early Dinner Routine",
+          paragraphs: [
+            "The DIP Diet encourages eating dinner early, preferably before sunset.",
+            "Maintaining a consistent meal schedule may help establish a regular daily routine. However, meal timing should also suit an individual's nutritional requirements, work schedule, and health condition.",
+          ],
+        },
       ],
     },
     {
       heading: "Healthy Snack Options",
+      paragraphs: [
+        "If you feel hungry between meals, some nutritious snack choices include:",
+      ],
       points: [
-        "Almonds and walnuts.",
-        "Pumpkin and sunflower seeds.",
-        "Fresh seasonal fruits.",
-        "Sprouts.",
-        "Raisins and other dry fruits.",
-        "Coconut.",
-        "Boiled chickpeas.",
-        "Roasted peas and beans.",
+        "Almonds and walnuts",
+        "Pumpkin and sunflower seeds",
+        "Fresh seasonal fruits",
+        "Sprouts",
+        "Raisins and other dry fruits",
+        "Coconut",
+        "Boiled chickpeas",
+        "Roasted peas and beans",
+        "Choose appropriate portions and consider your individual nutritional needs.",
       ],
     },
     {
-      heading: "Potential Benefits of a Fruit- and Vegetable-Rich Diet",
+      heading:
+        "Potential Benefits of a Fruit- and Vegetable-Rich Diet",
+      paragraphs: [
+        "A dietary pattern that includes a variety of fruits, vegetables, nuts, seeds, and minimally processed foods may offer several health benefits.",
+      ],
       points: [
-        "Better digestive health through dietary fibre.",
-        "Support for healthy weight management through fullness and balanced food choices.",
-        "Improved nutrient intake from a variety of plant foods.",
-        "Support for a heart-healthy dietary pattern.",
-        "Energy support through balanced meals.",
-        "Overall wellness alongside physical activity and adequate sleep.",
+        "1. Better Digestive Health: Dietary fibre from fruits, vegetables, and legumes supports digestion and helps maintain healthy bowel movements.",
+        "2. Supports Healthy Weight Management: Fibre-rich foods can promote fullness and help people manage their overall calorie intake when combined with an appropriate eating pattern.",
+        "3. Improved Nutrient Intake: A diverse selection of plant foods provides several essential micronutrients and beneficial plant compounds.",
+        "4. Supports Heart Health: Eating more fruits, vegetables, and whole plant foods can contribute to a heart-healthy dietary pattern.",
+        "5. Helps Maintain Energy Levels: Balanced meals containing appropriate amounts of carbohydrates, proteins, and fats help provide energy throughout the day.",
+        "6. Supports Overall Wellness: Healthy eating habits, together with physical activity, adequate sleep, and other positive lifestyle practices.",
       ],
     },
     {
       heading: "Foods the DIP Diet Recommends Limiting or Avoiding",
       paragraphs: [
-        "The Dr. BRC approach describes certain foods as VIP Foods and discourages their consumption.",
+        "The DIP Diet emphasizes fresh and minimally processed plant foods. In the Dr. BRC approach, certain foods are described as VIP Foods and are discouraged.",
+        "These include:",
       ],
       points: [
-        "Meat and animal-based foods.",
-        "Milk and dairy products.",
-        "Packaged and highly processed snacks.",
-        "Foods containing excessive added sugar.",
-        "Sugary beverages and soft drinks.",
-        "Alcoholic beverages.",
+        "Meat and animal-based foods",
+        "Milk and dairy products",
+        "Packaged and highly processed snacks",
+        "Foods containing excessive added sugar",
+        "Sugary beverages and soft drinks",
+        "Alcoholic beverages",
+        "The overall emphasis is on replacing highly processed food choices with fresh, naturally occurring food options.",
       ],
     },
     {
-      heading: "Conclusion: Make Healthy Eating Part of Your Daily Routine",
+      heading:
+        "Conclusion: Make Healthy Eating Part of Your Daily Routine",
       paragraphs: [
-        "The DIP Diet presents a structured approach to everyday eating, emphasizing seasonal fruits, fresh vegetables, salads and simple homemade meals.",
-        "At Dr. BRC Clinic, we believe informed food choices and consistent healthy habits are important parts of maintaining overall wellness.",
+        "The DIP Diet introduced by Dr. Biswaroop Roy Chowdhury presents a structured approach to everyday eating, with an emphasis on seasonal fruits, fresh vegetables, salads, and simple homemade meals.",
+        "Its focus on natural foods and mindful eating can encourage people to pay greater attention to their daily food choices.",
+        "However, no single dietary plan is suitable for everyone. Nutritional requirements differ according to age, activity level, medical history, and individual health needs. Anyone considering a major dietary change should consult a qualified healthcare professional or registered dietitian.",
+        "At Dr BRC Clinic, we believe that informed food choices and consistent healthy habits are important parts of maintaining overall wellness.",
       ],
     },
     {
-      heading: "Frequently Asked Questions",
+      heading: "Frequently Asked Questions (FAQs)",
       points: [
-        "Who introduced the DIP Diet? It was introduced by Dr. Biswaroop Roy Chowdhury.",
-        "What foods are included? Seasonal fruits, raw vegetables, salads, nuts, seeds, sprouts, homemade vegetable soups and simple vegetarian meals.",
-        "What foods are discouraged? The Dr. BRC approach discourages meat, dairy products, packaged foods, sugary beverages and alcohol.",
-        "Can it help with weight management? A diet rich in fruits, vegetables and fibre may support weight management. Results vary from person to person.",
+        "Who introduced the DIP Diet? The DIP Diet, meaning Disciplined and Intelligent Person's Diet, was introduced by Dr. Biswaroop Roy Chowdhury.",
+        "What foods are included in the DIP Diet? The approach emphasizes seasonal fruits, raw vegetables, salads, nuts, seeds, sprouts, homemade vegetable soups, and simple vegetarian meals.",
+        "What foods are discouraged in the DIP Diet? The Dr. BRC approach discourages meat, dairy products, packaged foods, sugary beverages, and alcohol.",
+        "Can the DIP Diet help with weight management? A diet rich in fruits, vegetables, and fibre may support weight management by promoting fullness and helping regulate overall food intake. Results vary from person to person.",
       ],
     },
   ],
 },
+
 
 "grad-therapy": {
   title: "GRAD Therapy",
@@ -299,22 +440,17 @@ ayurveda: {
         "The source proposes that this position changes blood distribution. However, claims that this technique restores kidney function, replaces dialysis or treats serious diseases are not established medical outcomes.",
       ],
     },
+    
+   
     {
-      heading: "The Role of Diet and Lifestyle",
-      paragraphs: [
-        "The GRAD approach is described alongside the DIP Diet, which emphasizes fresh fruits, vegetables and simple homemade meals.",
-        "Dietary changes should be planned according to individual nutritional requirements, medical history and professional advice.",
-      ],
-    },
-    {
-      heading: "Important Medical Considerations",
-      points: [
-        "GRAD Therapy should not be considered a proven treatment or cure for kidney failure, liver disease, cancer, diabetes or other serious conditions.",
-        "It should not replace prescribed medicines, dialysis, surgery or other medically indicated treatment.",
-        "Head-down positioning and hot water immersion may carry risks for some people and require assessment by a qualified healthcare professional.",
-        "Do not begin these procedures without discussing your medical history and current treatment with your healthcare professional.",
-      ],
-    },
+  heading: "Lower Leg Hot Water Immersion Therapy",
+  paragraphs: [
+    "Lower Leg Hot Water Immersion Therapy is a wellness practice that involves immersing the lower legs in comfortably warm water. The water is generally described as covering the legs up to the knees.",
+    "The warmth may help relax the muscles, provide temporary comfort, and create a soothing experience. The temperature and suitability of the procedure should be assessed individually by a qualified practitioner.",
+  ],
+},
+
+
   ],
 },
 
@@ -401,62 +537,6 @@ ayurveda: {
     },
   ],
 },
-
-"lower-leg-hot-water": {
-  title: "Lower Leg Hot Water Immersion Therapy",
-  subtitle: "A Simple Guide to Relaxation and Wellness",
-  image: "/assets/grad.jpeg",
-  intro:
-    "Lower Leg Hot Water Immersion Therapy is a wellness practice that involves immersing the lower legs in comfortably warm water, generally up to the knees.",
-  sections: [
-    {
-      heading: "What Is Lower Leg Hot Water Immersion Therapy?",
-      paragraphs: [
-        "During the session, the legs are gently placed in water maintained at approximately 40°C to 42°C, covering the area up to the knees.",
-        "The warmth helps relax the muscles and provides a soothing experience. This practice is intended to support lower-body comfort, relaxation and flexibility.",
-      ],
-    },
-    {
-      heading: "How Is the Therapy Performed?",
-      points: [
-        "Prepare the Warm Water: Fill a suitable bucket or tub with warm water at approximately 40°C to 42°C, deep enough to cover the lower legs up to the knees.",
-        "Get Comfortable: Sit comfortably on a chair with proper back support.",
-        "Gently Immerse the Legs: Slowly place both legs into the warm water.",
-        "Maintain the Temperature: Check the water temperature throughout the session to ensure it remains comfortable.",
-        "Relax and Hydrate: Deep breathing and relaxation may be encouraged. Maintain appropriate hydration.",
-        "Complete the Session: Carefully remove the legs, gently pat them dry and allow a short period of rest.",
-        "Gentle Exercises: Under professional guidance, ankle rotations, calf raises and gentle stretching may be included.",
-      ],
-    },
-    {
-      heading: "Key Benefits for Comfort and Relaxation",
-      points: [
-        "Pain and Muscle Comfort: Warm water may help relax muscles and ease feelings of soreness and stiffness.",
-        "Supports Local Circulation: Warmth can temporarily increase blood flow near the skin in the immersed areas.",
-        "Muscle Recovery: Relaxation may help with post-activity muscle discomfort.",
-        "Lower-Leg Comfort: Warm water may provide temporary comfort, while gentle movement supports mobility.",
-        "Relaxation and Stress Relief: A warm-water session can help release physical tension and encourage relaxation.",
-        "Skin Comfort: Comfortable warm water can provide a soothing experience.",
-        "Emotional Relaxation: Calm breathing alongside warmth may encourage a feeling of comfort.",
-        "Sleep Routine: Relaxation before bedtime may support a calming evening routine.",
-      ],
-    },
-    {
-      heading: "Make Relaxation Part of Your Wellness Routine",
-      paragraphs: [
-        "Lower Leg Hot Water Immersion Therapy offers a simple way to enjoy the soothing effects of warm water. When combined with gentle movement, relaxation and appropriate hydration, it may become a pleasant part of a wellness routine.",
-        "At Dr. BRC Clinic, we focus on natural wellness practices that encourage relaxation, comfort and a balanced lifestyle.",
-      ],
-    },
-    {
-      heading: "Important Safety Information",
-      paragraphs: [
-        "Warm water immersion is not suitable for everyone. People with reduced sensation, circulation problems, open wounds or certain medical conditions should seek professional advice before trying it. Avoid water that feels too hot and stop if you experience discomfort, dizziness or skin irritation.",
-      ],
-    },
-  ],
-},
-
 
 
  
@@ -565,14 +645,14 @@ export default async function TherapyDetailPage({
       <section className="px-6 py-16 md:py-20">
         <div className="mx-auto max-w-5xl">
           {therapy.sections.length > 0 ? (
-            <div className="space-y-8">
+            <div className="space-y-8 ">
               {therapy.sections.map((section, index) => (
                 <article
                   key={section.heading}
-                  className="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm md:p-10"
+                  className="rounded-3xl border border-slate-600 bg-white p-7 shadow-lg md:p-10 "
                 >
                   <div className="mb-5 flex items-center gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-blue-900 rounded-full bg-blue-50 font-bold text-blue-700">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
@@ -590,17 +670,84 @@ export default async function TherapyDetailPage({
                     </p>
                   ))}
 
-                  {section.points && (
-                    <ul className="mt-5 space-y-4">
-                      {section.points.map((point, i) => (
-                        <li key={i} className="flex gap-3 text-slate-600">
-                          <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-700">
-                            ✓
-                          </span>
-                          <span className="leading-7">{point}</span>
-                        </li>
+                {section.points &&
+section.heading.toLowerCase().includes("frequently asked questions") ? (
+                <FAQAccordion points={section.points} />
+              ) : section.points && (
+                // Keep your existing normal bullet list here
+                <ul className="mt-5 space-y-4">
+                  {section.points.map((point, i) => (
+                    <li key={i} className="flex gap-3 text-slate-600">
+                      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-700">
+                        ✓
+                      </span>
+                      <span className="leading-7">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+                  {section.subsections?.map((subsection) => (
+                    <div key={subsection.heading} className="mt-6 border-t border-slate-200 pt-5">
+                      <h3 className="text-lg font-semibold text-[#102D50]">
+                        {subsection.heading}
+                      </h3>
+                      {subsection.paragraphs?.map((paragraph, i) => (
+                        <p key={i} className="mt-3 leading-7 text-slate-600">
+                          {paragraph}
+                        </p>
                       ))}
-                    </ul>
+                      {subsection.subheading && (
+                        <h4 className="mt-4 font-semibold text-slate-700">
+                          {subsection.subheading}
+                        </h4>
+                      )}
+                      {subsection.description && (
+                        <p className="mt-2 leading-7 text-slate-600">
+                          {subsection.description}
+                        </p>
+                      )}
+                      {subsection.points && (
+                        <ul className="mt-3 space-y-2">
+                          {subsection.points.map((point, i) => (
+                            <li key={i} className="flex gap-3 text-slate-600">
+                              <span className="text-teal-700">✓</span>
+                              <span className="leading-7">{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {subsection.subheading2 && (
+                        <h4 className="mt-4 font-semibold text-slate-700">
+                          {subsection.subheading2}
+                        </h4>
+                      )}
+                      {subsection.description2 && (
+                        <p className="mt-2 leading-7 text-slate-600">
+                          {subsection.description2}
+                        </p>
+                      )}
+                      {subsection.points2 && (
+                        <ul className="mt-3 space-y-2">
+                          {subsection.points2.map((point, i) => (
+                            <li key={i} className="flex gap-3 text-slate-600">
+                              <span className="text-teal-700">✓</span>
+                              <span className="leading-7">{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {subsection.note && (
+                        <p className="mt-4 text-sm leading-6 text-slate-500">
+                          {subsection.note}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                  {section.note && (
+                    <p className="mt-5 text-sm leading-6 text-slate-500">
+                      {section.note}
+                    </p>
                   )}
                 </article>
               ))}
@@ -638,7 +785,7 @@ export default async function TherapyDetailPage({
             explore suitable guidance.
           </p>
           <Link
-            href="/appointment"
+            href="/services/1"
             className="mt-7 inline-flex rounded-full bg-white px-8 py-4 font-bold text-[#102D50] hover:bg-cyan-100"
           >
             Book Your Consultation →

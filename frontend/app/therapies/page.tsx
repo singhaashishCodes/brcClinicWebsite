@@ -48,13 +48,6 @@ const therapies = [
   slug: "panchakarma",
   number: "06",
 },
-{
-  title: "Lower Leg Hot Water Immersion",
-  description: "Explore a warm-water wellness practice focused on relaxation and comfort.",
-  image: "/assets/grad.jpeg",
-  slug: "lower-leg-hot-water",
-  number: "07",
-},
 ];
 
 export default function TherapiesPage() {
