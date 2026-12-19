@@ -247,7 +247,7 @@ ayurveda: {
           paragraphs: [
             "The DIP Diet approach recommends having dinner early in the evening.",
           ],
-          subheading: "Plate 1: Fruits and Vegetables",
+          subheading: "Plate 1: Vegetables",
           description:
             "The suggested quantities depend on the dinner pattern:",
            points: [
@@ -423,7 +423,7 @@ ayurveda: {
       heading: "What Is GRAD Therapy?",
       paragraphs: [
         "The approach described in the material combines lifestyle and dietary practices with selected physical techniques. It is usually discussed alongside the DIP Diet.",
-        "The two physical practices described are hot water immersion and a posture technique called Head-Tilt Down (HTD) therapy.",
+        "The  physical practices described are hot water immersion and a posture technique called Head-Tilt Down (HTD) therapy , Lower Leg Hot Water Immersion Therapy.",
       ],
     },
     {
@@ -437,7 +437,6 @@ ayurveda: {
       heading: "Head-Tilt Down (HTD) Therapy",
       paragraphs: [
         "HTD is described as a positioning technique in which a person lies on a specially arranged surface with the head and abdomen positioned lower than the lower body.",
-        "The source proposes that this position changes blood distribution. However, claims that this technique restores kidney function, replaces dialysis or treats serious diseases are not established medical outcomes.",
       ],
     },
     
@@ -487,7 +486,6 @@ ayurveda: {
       paragraphs: [
         "The basic idea relates to the electrical connection between the human body and the Earth. Grounding research has explored whether this connection may influence certain physiological processes.",
         "The theory promoted in Zero Volt Therapy suggests that the exchange of electrons between the Earth and the body may help neutralize free radicals and support the body's natural balance.",
-        "However, the proposed health effects are still being studied. There is not enough strong scientific evidence to establish that Zero Volt Therapy can treat or cure diseases.",
       ],
     },
     {
@@ -514,7 +512,6 @@ ayurveda: {
       heading: "How Much Time Should You Spend Grounding?",
       paragraphs: [
         "The source suggests that beginners may start with 15–30 minutes and gradually adjust their outdoor time according to comfort.",
-        "Some practices suggest longer sessions of 2–3 hours daily, but there is no scientifically established grounding duration that guarantees health benefits. Consistency, comfort and safety should be priorities.",
       ],
     },
     {
@@ -530,7 +527,7 @@ ayurveda: {
       points: [
         "What is grounding or earthing? It is direct physical contact with the Earth's surface.",
         "How can I practise it? Walking barefoot on clean grass, gardening and sitting outdoors are common examples.",
-        "What is the recommended duration? You may begin with 15–30 minutes if comfortable. No ideal duration has been scientifically established.",
+        "What is the recommended duration? You may begin with 15–30 minutes if comfortable.",
         "What products are associated with Zero Volt Therapy? The source mentions Zero Volt Bedsheets, Foot Mats, Sandals and Yoga Mats.",
         "Can grounding be part of a healthy lifestyle? Outdoor activities can complement balanced nutrition, exercise, adequate sleep and appropriate healthcare.",
       ],
@@ -621,7 +618,7 @@ export default async function TherapyDetailPage({
             </p>
 
             <Link
-              href="/appointment"
+              href="/plan"
               className="mt-8 inline-flex rounded-full bg-white px-7 py-3 font-bold text-[#102D50] transition hover:bg-cyan-100"
             >
               Book a Consultation →

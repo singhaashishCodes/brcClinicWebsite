@@ -14,7 +14,6 @@ export default function Home() {
      <OurServices/>
      <OurTherapies/>
      <OurProducts/>
-     {/* <Testimonials/> */}
     </div>
   );
 }

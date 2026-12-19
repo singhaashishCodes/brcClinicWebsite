@@ -137,7 +137,7 @@ export default function Testimonials() {
             to begin your healthcare journey.
           </p>
 
-          <Link href="/appointment"
+          <Link href="/contact"
             className="inline-block mt-8 bg-white
             text-blue-900 px-8 py-4 rounded-xl
             font-bold hover:bg-blue-50 transition">

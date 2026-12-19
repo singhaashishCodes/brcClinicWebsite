@@ -7,7 +7,7 @@ const services = [
     id: 1,
     title: "Virtual OPD",
     description: "Access healthcare guidance from the comfort of your home.",
-    image: "/assets/virtualopd.jpeg",
+    image: "/assets/opd.jpeg",
     link: "/services/1",
     button: "Explore Virtual OPD",
   },
@@ -76,7 +76,7 @@ export default function ServicesPage() {
 
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              href="/appointment"
+              href="/plan"
               className="rounded-full bg-white px-8 py-4 font-semibold text-[#102D50] transition hover:bg-cyan-100"
             >
               Book Online Consultation →
@@ -241,7 +241,7 @@ export default function ServicesPage() {
           </p>
 
           <Link
-            href="/appointment"
+            href="/plan"
             className="mt-8 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
           >
             Book an Appointment →

@@ -83,7 +83,7 @@ export default function TherapiesPage() {
             </Link>
 
             <Link
-              href="/appointment"
+              href="/plan"
               className="rounded-full border border-white/50 px-8 py-4 font-bold text-white transition hover:bg-white/10"
             >
               Book Consultation →
@@ -225,7 +225,7 @@ export default function TherapiesPage() {
           </p>
 
           <Link
-            href="/appointment"
+            href="/plan"
             className="mt-8 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
           >
             Consult Our Clinic →

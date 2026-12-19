@@ -2,6 +2,7 @@
 const crypto = require("crypto");
 
 const razorpay = require("../config/razorpay");
+const getProductRazorpay = require("../config/productRazorpay");
 const Payment = require("../models/Payment");
 
 // Fixed plans: Never accept price from frontend
@@ -15,19 +16,24 @@ const PLANS = {
   guided: {
     name: "Guided Care Plan",
     duration: 30,
-    amount: 7500,
-  },
-
-  mid: {
-    name: "Mid Care Plan",
-    duration: 60,
-    amount: 13000,
+    amount: 6500,
   },
 
   complete: {
     name: "Complete Care Plan",
-    duration: 90,
-    amount: 18000,
+    duration: 60,
+    amount: 11500,
+  },
+};
+
+const PRODUCTS = {
+  "detox-kadha": {
+    name: "Detox Kadha",
+    amount: 499,
+  },
+  "neem-powder": {
+    name: "Neem Leaves Powder",
+    amount: 499,
   },
 };
 
@@ -158,10 +164,302 @@ exports.createOrder = async (req, res) => {
   }
 };
 
+exports.createQrPayment = async (req, res) => {
+  try {
+    const { patientName, phone, email, planId, healthInfo } = req.body;
+
+    if (
+      typeof patientName !== "string" ||
+      !patientName.trim() ||
+      typeof phone !== "string" ||
+      !phone.trim() ||
+      !planId
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, phone and plan are required",
+      });
+    }
+
+    const plan = PLANS[planId];
+
+    if (!plan) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid treatment plan",
+      });
+    }
+
+    if (
+      !healthInfo ||
+      !Number.isInteger(Number(healthInfo.age)) ||
+      Number(healthInfo.age) < 1 ||
+      Number(healthInfo.age) > 120 ||
+      !["female", "male", "other", "prefer_not_to_say"].includes(
+        healthInfo.gender
+      ) ||
+      typeof healthInfo.healthConcern !== "string" ||
+      !healthInfo.healthConcern.trim() ||
+      healthInfo.healthConcern.trim().length > 1000 ||
+      !Number.isFinite(Number(healthInfo.bodyWeight)) ||
+      Number(healthInfo.bodyWeight) < 1 ||
+      Number(healthInfo.bodyWeight) > 500
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid health information is required",
+      });
+    }
+
+    const trackingToken = crypto.randomBytes(32).toString("hex");
+    const paymentReference = `BRC${Date.now()}${crypto
+      .randomBytes(4)
+      .toString("hex")}`;
+    const vpa = process.env.UPI_VPA || "7355418850@hdfc";
+    const payeeName = process.env.UPI_PAYEE_NAME || "Dr Biswaroop Clinic";
+
+    const payment = await Payment.create({
+      patientName: patientName.trim(),
+      phone: phone.trim(),
+      email: typeof email === "string" ? email.trim() : undefined,
+      healthInfo: {
+        age: Number(healthInfo.age),
+        gender: healthInfo.gender,
+        healthConcern: healthInfo.healthConcern.trim(),
+        bodyWeight: Number(healthInfo.bodyWeight),
+      },
+      planId,
+      planName: plan.name,
+      duration: plan.duration,
+      amount: plan.amount,
+      razorpayOrderId: `upi_${paymentReference}`,
+      paymentMethod: "upi_qr",
+      trackingToken,
+      paymentStatus: "pending",
+    });
+
+    const qrPayload = new URLSearchParams({
+      pa: vpa,
+      pn: payeeName,
+      am: plan.amount.toFixed(2),
+      cu: "INR",
+      tn: `${plan.name} ${paymentReference}`,
+      tr: paymentReference,
+    }).toString();
+
+    return res.status(201).json({
+      success: true,
+      message: "UPI payment record created",
+      qrPayload: `upi://pay?${qrPayload}`,
+      trackingToken,
+      payment: {
+        id: payment._id,
+        planName: payment.planName,
+        amount: payment.amount,
+        currency: payment.currency,
+        status: payment.paymentStatus,
+      },
+    });
+  } catch (error) {
+    console.error("Create QR Payment Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to create UPI payment record",
+    });
+  }
+};
+
+exports.getQrPaymentStatus = async (req, res) => {
+  try {
+    const payment = await Payment.findOne({
+      trackingToken: req.params.trackingToken,
+      paymentMethod: "upi_qr",
+    })
+      .select("planName amount currency paymentStatus")
+      .lean();
+
+    if (!payment) {
+      return res.status(404).json({
+        success: false,
+        message: "Payment record not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      payment: {
+        planName: payment.planName,
+        amount: payment.amount,
+        currency: payment.currency,
+        status: payment.paymentStatus,
+      },
+    });
+  } catch (error) {
+    console.error("Get QR Payment Status Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to retrieve payment status",
+    });
+  }
+};
+
+exports.updateQrPaymentStatus = async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    if (!["paid", "failed"].includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Status must be paid or failed",
+      });
+    }
+
+    const payment = await Payment.findOneAndUpdate(
+      { _id: req.params.paymentId, paymentMethod: "upi_qr" },
+      { paymentStatus: status },
+      { new: true, runValidators: true }
+    ).select("planName amount paymentStatus");
+
+    if (!payment) {
+      return res.status(404).json({
+        success: false,
+        message: "UPI payment record not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      payment: {
+        id: payment._id,
+        planName: payment.planName,
+        amount: payment.amount,
+        status: payment.paymentStatus,
+      },
+    });
+  } catch (error) {
+    console.error("Update QR Payment Status Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to update payment status",
+    });
+  }
+};
+
+exports.createProductOrder = async (req, res) => {
+  try {
+    const productRazorpay = getProductRazorpay();
+    if (!productRazorpay) {
+      return res.status(503).json({
+        success: false,
+        message:
+          "Product payments are not configured. Set PRODUCT_RAZORPAY_KEY_ID and PRODUCT_RAZORPAY_KEY_SECRET in backend/.env.",
+      });
+    }
+
+    const { patientName, phone, email, shippingAddress, items } = req.body;
+    if (
+      typeof patientName !== "string" ||
+      !patientName.trim() ||
+      typeof phone !== "string" ||
+      !/^\d{10}$/.test(phone.trim()) ||
+      typeof shippingAddress !== "string" ||
+      !shippingAddress.trim() ||
+      shippingAddress.trim().length > 500 ||
+      !Array.isArray(items) ||
+      items.length === 0 ||
+      items.length > 20
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid customer details and cart items are required",
+      });
+    }
+
+    const products = [];
+    for (const item of items) {
+      const product =
+        item && typeof item.productId === "string"
+          ? PRODUCTS[item.productId]
+          : null;
+
+      if (
+        !product ||
+        !Number.isInteger(item.quantity) ||
+        item.quantity < 1 ||
+        item.quantity > 20
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "The cart contains an invalid product or quantity",
+        });
+      }
+
+      products.push({
+        productId: item.productId,
+        name: product.name,
+        quantity: item.quantity,
+        unitPrice: product.amount,
+      });
+    }
+
+    const amount = products.reduce(
+      (total, product) => total + product.unitPrice * product.quantity,
+      0
+    );
+    const productNames = products.map((product) => product.name).join(", ");
+    const order = await productRazorpay.client.orders.create({
+      amount: amount * 100,
+      currency: "INR",
+      receipt: `product_${Date.now()}`,
+      notes: {
+        patientName: patientName.trim(),
+        phone: phone.trim(),
+        products: productNames.slice(0, 250),
+      },
+    });
+
+    const payment = await Payment.create({
+      patientName: patientName.trim(),
+      phone: phone.trim(),
+      email: typeof email === "string" ? email.trim() : undefined,
+      shippingAddress: shippingAddress.trim(),
+      planId: "product_purchase",
+      recordType: "product",
+      gatewayAccount: "products",
+      planName: productNames,
+      products,
+      amount,
+      razorpayOrderId: order.id,
+      paymentStatus: "pending",
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Product payment order created",
+      key: productRazorpay.keyId,
+      order: {
+        id: order.id,
+        amount: order.amount,
+        currency: order.currency,
+      },
+      paymentRecordId: payment._id,
+    });
+  } catch (error) {
+    console.error("Create Product Order Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to create product payment order",
+    });
+  }
+};
 
 // 2. VERIFY PAYMENT
 
-exports.verifyPayment = async (req, res) => {
+async function verifyPaymentForAccount(
+  req,
+  res,
+  { paymentGateway, keySecret, recordType, errorLabel }
+) {
   try {
     const {
       razorpay_order_id,
@@ -192,11 +490,21 @@ exports.verifyPayment = async (req, res) => {
       });
     }
 
+    const isProductPayment =
+      payment.recordType === "product" ||
+      payment.planId === "product_purchase";
+    if (isProductPayment !== (recordType === "product")) {
+      return res.status(404).json({
+        success: false,
+        message: "Payment order not found",
+      });
+    }
+
     // Verify using order ID stored in our database
     const generatedSignature = crypto
       .createHmac(
         "sha256",
-        process.env.RAZORPAY_KEY_SECRET
+        keySecret
       )
       .update(
         payment.razorpayOrderId +
@@ -220,8 +528,9 @@ exports.verifyPayment = async (req, res) => {
     }
 
     // Fetch actual payment details from Razorpay
-    const razorpayPayment =
-      await razorpay.payments.fetch(razorpay_payment_id);
+    const razorpayPayment = await paymentGateway.payments.fetch(
+      razorpay_payment_id
+    );
 
     // Check all important payment details
     if (
@@ -262,13 +571,39 @@ exports.verifyPayment = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Verify Payment Error:", error);
+    console.error(`${errorLabel} Error:`, error);
 
     return res.status(500).json({
       success: false,
       message: "Payment verification failed",
     });
   }
+}
+
+exports.verifyPayment = (req, res) =>
+  verifyPaymentForAccount(req, res, {
+    paymentGateway: razorpay,
+    keySecret: process.env.RAZORPAY_KEY_SECRET,
+    recordType: "care_plan",
+    errorLabel: "Verify Payment",
+  });
+
+exports.verifyProductPayment = (req, res) => {
+  const productRazorpay = getProductRazorpay();
+  if (!productRazorpay) {
+    return res.status(503).json({
+      success: false,
+      message:
+        "Product payments are not configured. Set PRODUCT_RAZORPAY_KEY_ID and PRODUCT_RAZORPAY_KEY_SECRET in backend/.env.",
+    });
+  }
+
+  return verifyPaymentForAccount(req, res, {
+    paymentGateway: productRazorpay.client,
+    keySecret: productRazorpay.keySecret,
+    recordType: "product",
+    errorLabel: "Verify Product Payment",
+  });
 };
 
 exports.getAllPayments = async (req, res) => {

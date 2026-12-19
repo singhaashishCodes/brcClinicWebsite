@@ -1,7 +1,18 @@
 
 import Link from "next/link";
+import {
+  ArrowRight,
+  ChevronRight,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Share2,
+} from "lucide-react";
+import Image from "next/image";
+import NavLink from "next/link";
 
-const currentYear = new Date().getFullYear();
+const currentYear = 2026;
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -34,26 +45,16 @@ export default function Footer() {
           {/* CLINIC DETAILS */}
           <div>
 
-            <Link href="/" className="flex items-center gap-3">
-
-              <div className="w-14 h-14 bg-white
-                rounded-xl flex items-center
-                justify-center text-blue-700
-                font-bold text-xl">
-                BRC
-              </div>
-
-              <div>
-                <h2 className="text-xl font-bold">
-                  DR BRC CLINIC
-                </h2>
-
-                <p className="text-blue-200 text-xs">
-                  Your Health, Our Priority
-                </p>
-              </div>
-
-            </Link>
+              <NavLink href="/" className="flex items-center shrink-0">
+            <Image
+              src="/assets/logo.png"
+              alt="DR BRC CLINIC"
+              width={180}
+              height={60}
+              priority
+              className="h-10 w-auto object-contain"
+            />
+          </NavLink>
 
             <p className="text-blue-100/80 mt-6
               leading-relaxed text-sm">
@@ -65,7 +66,7 @@ export default function Footer() {
             {/* SOCIAL MEDIA */}
             <div className="flex gap-3 mt-7">
 
-              <a href="https://www.facebook.com/"
+              <a href="https://www.facebook.com/share/1UbPCUBMx1/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -73,29 +74,18 @@ export default function Footer() {
                 rounded-lg flex items-center
                 justify-center hover:bg-teal-500
                 transition">
-                f
+                <Share2 className="w-5 h-5" />
               </a>
 
-              <a href="https://www.instagram.com/"
+              <a href="https://whatsapp.com/channel/0029VbEd2FFCXC3PnwGq6l15"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
+                aria-label="WhatsApp"
                 className="w-10 h-10 bg-white/10
                 rounded-lg flex items-center
                 justify-center hover:bg-teal-500
                 transition">
-                ◎
-              </a>
-
-              <a href="https://www.youtube.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="w-10 h-10 bg-white/10
-                rounded-lg flex items-center
-                justify-center hover:bg-teal-500
-                transition">
-                ▶
+                <MessageCircle className="w-5 h-5" />
               </a>
 
             </div>
@@ -116,9 +106,10 @@ export default function Footer() {
                   <Link href={link.href}
                     className="text-blue-100/80
                     text-sm hover:text-teal-300
-                    hover:translate-x-1 inline-block
+                    hover:translate-x-1 inline-flex items-center gap-1
                     transition">
-                    → {link.name}
+                    <ChevronRight className="w-4 h-4" />
+                    {link.name}
                   </Link>
                 </li>
               ))}
@@ -141,9 +132,10 @@ export default function Footer() {
                   <Link href={therapy.href}
                     className="text-blue-100/80
                     text-sm hover:text-teal-300
-                    hover:translate-x-1 inline-block
+                    hover:translate-x-1 inline-flex items-center gap-1
                     transition">
-                    → {therapy.name}
+                    <ChevronRight className="w-4 h-4" />
+                    {therapy.name}
                   </Link>
                 </li>
               ))}
@@ -162,8 +154,8 @@ export default function Footer() {
             <div className="space-y-6">
 
               <div className="flex gap-4">
-                <span className="text-teal-300 text-xl">
-                  📍
+                <span className="text-teal-300 shrink-0">
+                  <MapPin className="w-5 h-5" />
                 </span>
 
                 <div>
@@ -173,14 +165,14 @@ export default function Footer() {
 
                   <p className="text-blue-100/80
                     text-sm mt-1">
-                    Rewari, Haryana, India
+                   Dharuhera, Rewari, Haryana, India
                   </p>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <span className="text-teal-300 text-xl">
-                  📞
+                <span className="text-teal-300 shrink-0">
+                  <Phone className="w-5 h-5" />
                 </span>
 
                 <div>
@@ -190,14 +182,14 @@ export default function Footer() {
 
                   <p className="text-blue-100/80
                     text-sm mt-1">
-                    Add your clinic phone number
+                    92567 79372
                   </p>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <span className="text-teal-300 text-xl">
-                  ✉️
+                <span className="text-teal-300 shrink-0">
+                  <Mail className="w-5 h-5" />
                 </span>
 
                 <div>
@@ -207,19 +199,20 @@ export default function Footer() {
 
                   <p className="text-blue-100/80
                     text-sm mt-1 break-all">
-                    Add your clinic email
+                    drbrcclinicrewari@gmail.com
                   </p>
                 </div>
               </div>
 
             </div>
 
-            <Link href="/appointment"
+            <Link href="/contact"
               className="inline-block mt-8 bg-teal-500
               text-white px-6 py-3 rounded-lg
               font-semibold text-sm
-              hover:bg-teal-600 transition">
-              Book Appointment →
+              hover:bg-teal-600 transition inline-flex items-center gap-2">
+              Get in Touch
+              <ArrowRight className="w-4 h-4" />
             </Link>
 
           </div>
@@ -252,10 +245,10 @@ export default function Footer() {
               Terms & Conditions
             </Link>
 
-            <Link href="/disclaimer"
+             <Link href="/return-refund-policy"
               className="text-blue-100/70
-              hover:text-teal-300 transition">
-              Disclaimer
+              hover:text-blue-400 transition">
+              Return & Refund Policy  
             </Link>
 
           </div>

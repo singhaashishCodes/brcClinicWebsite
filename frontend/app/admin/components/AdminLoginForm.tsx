@@ -5,6 +5,7 @@ import {
   AdminIdentity,
   loginAdmin,
 } from "../lib/adminApi";
+import { toast } from "@/app/components/utils/ToastProvider";
 
 interface AdminLoginFormProps {
   onLogin: (admin: AdminIdentity) => void;
@@ -27,6 +28,7 @@ export default function AdminLoginForm({
 
     try {
       const admin = await loginAdmin(email.trim(), password);
+      toast.success("Signed in successfully.");
       onLogin(admin);
     } catch (loginError) {
       setError(
@@ -36,6 +38,7 @@ export default function AdminLoginForm({
       );
     } finally {
       setLoading(false);
+      window.dispatchEvent(new CustomEvent("app:loading:end"));
     }
   };
 

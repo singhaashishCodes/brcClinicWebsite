@@ -8,7 +8,10 @@ const {
   getAdminProfile,
   logoutAdmin
 } = require("../controllers/adminController");
-const { getAllPayments } = require("../controllers/paymentController");
+const {
+  getAllPayments,
+  updateQrPaymentStatus,
+} = require("../controllers/paymentController");
 
 const { protect } = require("../middleware/authMiddleware");
 
@@ -20,5 +23,6 @@ router.post("/logout", logoutAdmin);
 // Protected routes
 router.get("/profile", protect, getAdminProfile);
 router.get("/payments", protect, getAllPayments);
+router.patch("/payments/:paymentId/qr-status", protect, updateQrPaymentStatus);
 
 module.exports = router;

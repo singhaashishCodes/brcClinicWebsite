@@ -110,7 +110,7 @@ export default function OurTherapies() {
           </p>
 
           <Link
-            href="/appointment"
+            href="/contact"
             className="inline-block mt-5 bg-white text-blue-900 px-6 py-3 rounded-lg font-bold text-sm hover:bg-teal-50 transition"
           >
             Consult Our Clinic →

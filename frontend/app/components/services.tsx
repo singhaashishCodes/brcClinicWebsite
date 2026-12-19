@@ -7,7 +7,7 @@ const services = [
     title: "Virtual OPD",
     description:
       "Access healthcare guidance from the comfort of your home through our virtual OPD. Connect with our healthcare team and receive personalized support for your health concerns.",
-    image: "/assets/virtualopd.jpeg",
+    image: "/assets/opd.jpeg",
     link: "/services/1",
     button: "Explore Virtual OPD",
   },

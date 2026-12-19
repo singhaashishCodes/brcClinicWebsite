@@ -4,16 +4,29 @@ const initialState = {
   items: [],
 };
 
+const PRODUCT_PRICES = {
+  "detox-kadha": 499,
+  "neem-powder": 499,
+};
+
+const getCanonicalItem = (item) => ({
+  ...item,
+  price:
+    Object.prototype.hasOwnProperty.call(PRODUCT_PRICES, item.id)
+      ? PRODUCT_PRICES[item.id]
+      : item.price,
+});
+
 const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
     restoreCart: (state, action) => {
-      state.items = action.payload;
+      state.items = action.payload.map(getCanonicalItem);
     },
 
     addToCart: (state, action) => {
-      const product = action.payload;
+      const product = getCanonicalItem(action.payload);
 
       const existingItem = state.items.find(
         (item) => item.id === product.id
@@ -21,6 +34,7 @@ const cartSlice = createSlice({
 
       if (existingItem) {
         existingItem.quantity += 1;
+        existingItem.price = product.price;
       } else {
         state.items.push({
           ...product,

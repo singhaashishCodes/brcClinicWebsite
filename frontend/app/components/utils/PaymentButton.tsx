@@ -2,6 +2,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  getPaymentErrorMessage,
+  useCreatePaymentOrderMutation,
+  useVerifyPaymentMutation,
+} from "@/app/libs/redux/features/api/paymentApi";
+import { usePageLoading } from "./loader";
+import { toast } from "./ToastProvider";
 
 interface PaymentButtonProps {
   planId: string;
@@ -9,8 +16,6 @@ interface PaymentButtonProps {
   phone: string;
   email?: string;
 }
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
@@ -41,14 +46,19 @@ export default function PaymentButton({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [createPaymentOrder] = useCreatePaymentOrderMutation();
+  const [verifyPayment] = useVerifyPaymentMutation();
+  const { showLoading, hideLoading } = usePageLoading();
 
   const handlePayment = async () => {
+    showLoading(15000);
     try {
       setLoading(true);
       setError("");
 
       // Validate patient details
       if (!patientName.trim() || !phone.trim()) {
+        hideLoading();
         throw new Error(
           "Please enter your name and mobile number"
         );
@@ -58,33 +68,22 @@ export default function PaymentButton({
       const loaded = await loadRazorpayScript();
 
       if (!loaded) {
+        hideLoading();
         throw new Error(
           "Unable to load Razorpay. Please try again."
         );
       }
 
       // 1. Create order on backend
-      const orderResponse = await fetch(
-        `${API_URL}/api/payments/create-order`,
-        {
-          method: "POST",
+      const orderData = await createPaymentOrder({
+        patientName,
+        phone,
+        email,
+        planId,
+      }).unwrap();
 
-          headers: {
-            "Content-Type": "application/json",
-          },
-
-          body: JSON.stringify({
-            patientName,
-            phone,
-            email,
-            planId,
-          }),
-        }
-      );
-
-      const orderData = await orderResponse.json();
-
-      if (!orderResponse.ok || !orderData.success) {
+      if (!orderData.success) {
+        hideLoading();
         throw new Error(
           orderData.message || "Order creation failed"
         );
@@ -117,48 +116,32 @@ export default function PaymentButton({
         // 3. Verify payment on backend
         handler: async function (response: any) {
           try {
-            const verifyResponse = await fetch(
-              `${API_URL}/api/payments/verify-payment`,
-              {
-                method: "POST",
+            const verifyData = await verifyPayment(response).unwrap();
 
-                headers: {
-                  "Content-Type": "application/json",
-                },
-
-                body: JSON.stringify(response),
-              }
-            );
-
-            const verifyData = await verifyResponse.json();
-
-            if (
-              !verifyResponse.ok ||
-              !verifyData.success
-            ) {
+            if (!verifyData.success) {
               throw new Error(
                 verifyData.message ||
                 "Payment verification failed"
               );
             }
 
+            toast.success("Payment verified successfully.");
             // 4. Redirect only after verification
             window.location.href =
               `/payment-success?paymentId=${encodeURIComponent(response.razorpay_payment_id)}`;
 
           } catch (err: any) {
-            setError(
-              err.message ||
-              "Unable to verify payment"
-            );
+            setError(getPaymentErrorMessage(err, "Unable to verify payment"));
           } finally {
             setLoading(false);
+            hideLoading();
           }
         },
 
         modal: {
           ondismiss: function () {
             setLoading(false);
+            hideLoading();
           },
         },
       };
@@ -171,14 +154,15 @@ export default function PaymentButton({
         );
 
         setLoading(false);
+        hideLoading();
       });
 
       razorpay.open();
+      hideLoading();
 
     } catch (err: any) {
-      setError(
-        err.message || "Something went wrong"
-      );
+      hideLoading();
+      setError(getPaymentErrorMessage(err, "Something went wrong"));
 
       setLoading(false);
     }

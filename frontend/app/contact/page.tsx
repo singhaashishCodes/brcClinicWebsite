@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "@/app/components/utils/ToastProvider";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
@@ -65,6 +66,7 @@ export default function Contact() {
       }
 
       setSuccess("Thank you! Your message has been submitted successfully.");
+      toast.success("Your message has been submitted successfully.");
 
       setFormData({
         name: "",
@@ -75,13 +77,15 @@ export default function Contact() {
       });
 
     } catch (err) {
-      setError(
+      const message =
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please try again."
-      );
+          : "Something went wrong. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
+      window.dispatchEvent(new CustomEvent("app:loading:end"));
     }
   };
 
@@ -138,7 +142,7 @@ export default function Contact() {
               <span className="bg-white/15 p-3 rounded-lg">✉️</span>
               <div>
                 <p className="text-xs text-blue-200">Email</p>
-                <p className="text-sm font-semibold">info@drbrcclinic.com</p>
+                <p className="text-sm font-semibold">drbrcclinicrewari@gmail.com</p>
               </div>
             </div>
 
@@ -146,7 +150,7 @@ export default function Contact() {
               <span className="bg-white/15 p-3 rounded-lg">📍</span>
               <div>
                 <p className="text-xs text-blue-200">Address</p>
-                <p className="text-sm font-semibold">Rewari, Haryana, India</p>
+                <p className="text-sm font-semibold">Dharuhera,Rewari, Haryana, India</p>
               </div>
             </div>
 
@@ -154,7 +158,7 @@ export default function Contact() {
               <span className="bg-white/15 p-3 rounded-lg">🕒</span>
               <div>
                 <p className="text-xs text-blue-200">Working Hours</p>
-                <p className="text-sm font-semibold">Contact for timings</p>
+                <p className="text-sm font-semibold">24/7</p>
               </div>
             </div>
 

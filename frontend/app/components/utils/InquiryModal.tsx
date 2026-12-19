@@ -7,6 +7,7 @@ import {
   type InquiryFormType,
   type InquirySubmission,
 } from "@/app/lib/api/inquiries";
+import { toast } from "./ToastProvider";
 
 type FormType = InquiryFormType;
 
@@ -127,6 +128,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     }
 
     setSuccess(true);
+    toast.success("Request submitted successfully.");
 
     // Close modal after successful submission
     setTimeout(() => {
@@ -134,11 +136,13 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     }, 1500);
 
   } catch (err) {
-    setError(
-      err instanceof Error ? err.message : "Failed to submit form"
-    );
+    const message =
+      err instanceof Error ? err.message : "Failed to submit form";
+    setError(message);
+    toast.error(message);
   } finally {
     setLoading(false);
+    window.dispatchEvent(new CustomEvent("app:loading:end"));
   }
 };
 

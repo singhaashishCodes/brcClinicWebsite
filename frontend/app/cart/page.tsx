@@ -8,6 +8,13 @@ import {
   removeFromCart,
   updateQuantity,
 } from "@/app/libs/redux/features/cart/cartSlice";
+import { toast } from "@/app/components/utils/ToastProvider";
+import ProductCheckoutButton from "@/app/components/utils/ProductCheckoutButton";
+
+const PRODUCT_PRICES: Record<string, number> = {
+  "detox-kadha": 499,
+  "neem-powder": 499,
+};
 
 export default function CartPage() {
   const dispatch = useDispatch();
@@ -16,8 +23,14 @@ export default function CartPage() {
     (state: { cart: { items: Array<{ id: string | number; name: string; price: number; quantity: number; image: string }> } }) => state.cart.items
   );
 
+  const getProductPrice = (item: {
+    id: string | number;
+    price: number;
+  }) =>
+    PRODUCT_PRICES[String(item.id)] ?? item.price;
+
   const subtotal = items.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) => total + getProductPrice(item) * item.quantity,
     0
   );
 
@@ -84,20 +97,21 @@ export default function CartPage() {
                 </h2>
 
                 <p className="text-gray-600 mt-1">
-                  {formatPrice(item.price)}
+                  {formatPrice(getProductPrice(item))}
                 </p>
 
                 {/* Quantity Controls */}
                 <div className="flex items-center gap-3 mt-4">
                   <button
-                    onClick={() =>
+                    onClick={() => {
                       dispatch(
                         updateQuantity({
                           id: item.id,
                           quantity: item.quantity - 1,
                         })
-                      )
-                    }
+                      );
+                      toast.info(`Quantity updated for ${item.name}`);
+                    }}
                     disabled={item.quantity <= 1}
                     className="border rounded-md w-8 h-8 disabled:opacity-40"
                   >
@@ -107,23 +121,25 @@ export default function CartPage() {
                   <span>{item.quantity}</span>
 
                   <button
-                    onClick={() =>
+                    onClick={() => {
                       dispatch(
                         updateQuantity({
                           id: item.id,
                           quantity: item.quantity + 1,
                         })
-                      )
-                    }
+                      );
+                      toast.info(`Quantity updated for ${item.name}`);
+                    }}
                     className="border rounded-md w-8 h-8"
                   >
                     +
                   </button>
 
                   <button
-                    onClick={() =>
-                      dispatch(removeFromCart(item.id))
-                    }
+                    onClick={() => {
+                      dispatch(removeFromCart(item.id));
+                      toast.warning(`${item.name} removed from cart`);
+                    }}
                     className="text-red-500 text-sm ml-3"
                   >
                     Remove
@@ -133,7 +149,7 @@ export default function CartPage() {
 
               {/* Item Total */}
               <div className="font-semibold whitespace-nowrap">
-                {formatPrice(item.price * item.quantity)}
+                {formatPrice(getProductPrice(item) * item.quantity)}
               </div>
             </div>
           ))}
@@ -166,12 +182,12 @@ export default function CartPage() {
             <span>{formatPrice(subtotal)}</span>
           </div>
 
-          <Link
-            href="/checkout"
-            className="block text-center bg-black text-white rounded-lg py-3 mt-6 hover:bg-gray-800 transition"
-          >
-            Proceed to Checkout
-          </Link>
+          <ProductCheckoutButton
+            items={items.map((item) => ({
+              productId: String(item.id),
+              quantity: item.quantity,
+            }))}
+          />
 
           <Link
             href="/products"

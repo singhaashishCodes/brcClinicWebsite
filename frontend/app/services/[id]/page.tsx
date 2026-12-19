@@ -1,6 +1,7 @@
 
 import ServiceAppointmentButton from "@/app/components/utils/ServiceAppointmentButton";
 import PlanPaymentButton from "@/app/components/utils/PlanPaymentButton";
+import { carePlans } from "@/app/data/carePlans";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ const services = {
     subtitle: "Start Your Personalized Healing Journey",
     description:
       "Experience expert-guided, home-based healthcare with Dr. Biswaroop Roy Chowdhury's integrated approach to wellness.",
-    image: "/assets/virtualopd.jpeg",
+    image: "/assets/opd.jpeg",
     imageAlt: "Dr. BRC Clinic Virtual OPD",
     button: "Register Now",
     tag: "PERSONALIZED HOME CARE",
@@ -37,13 +38,6 @@ const services = {
     tag: "LEARN • CONNECT • GROW",
   },
 };
-
-const carePlans = [
-  { planId: "starter", name: "Starter Care Plan", duration: "15 Days", price: "₹4,000" },
-  { planId: "guided", name: "Guided Care Plan", duration: "30 Days", price: "₹7,500" },
-  { planId: "mid", name: "Mid Care Plan", duration: "60 Days", price: "₹13,000" },
-  { planId: "complete", name: "Complete Care Plan", duration: "90 Days", price: "₹18,000", featured: true },
-];
 
 const homeSteps = [
   {

@@ -84,6 +84,7 @@ const columns: Record<AdminSection, AdminColumn[]> = {
     { key: "patientName", label: "Patient" },
     { key: "phone", label: "Phone" },
     { key: "email", label: "Email" },
+    { key: "shippingAddress", label: "Delivery address" },
     { key: "planName", label: "Plan" },
     {
       key: "amount",

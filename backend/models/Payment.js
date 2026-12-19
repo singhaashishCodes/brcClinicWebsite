@@ -21,6 +21,12 @@ const paymentSchema = new mongoose.Schema(
       lowercase: true,
     },
 
+    shippingAddress: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+    },
+
     healthInfo: {
       age: {
         type: Number,
@@ -45,14 +51,49 @@ const paymentSchema = new mongoose.Schema(
 
     planId: {
       type: String,
-      required: true,
       enum: [
         "starter",
         "guided",
         "mid",
         "complete",
+        "product_purchase",
       ],
     },
+
+    recordType: {
+      type: String,
+      enum: ["care_plan", "product"],
+      default: "care_plan",
+    },
+
+    gatewayAccount: {
+      type: String,
+      enum: ["clinic", "products"],
+      default: "clinic",
+    },
+
+    products: [
+      {
+        productId: {
+          type: String,
+          required: true,
+        },
+        name: {
+          type: String,
+          required: true,
+        },
+        quantity: {
+          type: Number,
+          required: true,
+          min: 1,
+        },
+        unitPrice: {
+          type: Number,
+          required: true,
+          min: 1,
+        },
+      },
+    ],
 
     planName: {
       type: String,
@@ -61,7 +102,6 @@ const paymentSchema = new mongoose.Schema(
 
     duration: {
       type: Number,
-      required: true,
     },
 
     amount: {
@@ -76,8 +116,20 @@ const paymentSchema = new mongoose.Schema(
 
     razorpayOrderId: {
       type: String,
-      required: true,
+      required: false,
       unique: true,
+    },
+
+    paymentMethod: {
+      type: String,
+      enum: ["razorpay", "upi_qr"],
+      default: "razorpay",
+    },
+
+    trackingToken: {
+      type: String,
+      unique: true,
+      sparse: true,
     },
 
     razorpayPaymentId: {
