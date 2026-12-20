@@ -10,7 +10,7 @@ interface ContactDetailsFormProps {
 }
 
 const inputClassName =
-  "mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 text-black";
+  "mt-2 w-full rounded-xl border border-slate-300 px-2 py-2 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 text-black";
 
 export default function ContactDetailsForm({
   patientName,

@@ -35,7 +35,12 @@ const PRODUCTS = {
     name: "Neem Leaves Powder",
     amount: 499,
   },
+   "doctor-consultation": {
+    name: "Doctor Consultation",
+    amount: 299,
+  },
 };
+
 
 
 // 1. CREATE RAZORPAY ORDER

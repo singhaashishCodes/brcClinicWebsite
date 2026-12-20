@@ -9,6 +9,7 @@ import {
   Phone,
   Share2,
 } from "lucide-react";
+import { FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import NavLink from "next/link";
 
@@ -63,31 +64,29 @@ export default function Footer() {
             </p>
 
             {/* SOCIAL MEDIA */}
-            <div className="flex gap-3 mt-7">
+           <div className="flex gap-3 mt-7">
+  {/* Facebook */}
+  <a
+    href="https://www.facebook.com/share/1UbPCUBMx1/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Facebook"
+    className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-blue-600 transition"
+  >
+    <FaFacebookF className="w-5 h-5 text-white" />
+  </a>
 
-              <a href="https://www.facebook.com/share/1UbPCUBMx1/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-10 h-10 bg-white/10
-                rounded-lg flex items-center
-                justify-center hover:bg-teal-500
-                transition">
-                <Share2 className="w-5 h-5" />
-              </a>
-
-              <a href="https://whatsapp.com/channel/0029VbEd2FFCXC3PnwGq6l15"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-10 h-10 bg-white/10
-                rounded-lg flex items-center
-                justify-center hover:bg-teal-500
-                transition">
-                <MessageCircle className="w-5 h-5" />
-              </a>
-
-            </div>
+  {/* WhatsApp */}
+  <a
+    href="https://whatsapp.com/channel/0029VbEd2FFCXC3PnwGq6l15"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-green-500 transition"
+  >
+    <FaWhatsapp className="w-5 h-5 text-white" />
+  </a>
+</div>
 
           </div>
 

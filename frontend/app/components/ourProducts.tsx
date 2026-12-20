@@ -3,12 +3,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useDispatch } from "react-redux";
-import { ArrowRight, Check, ShoppingCart } from "lucide-react";
-import { addToCart } from "@/app/libs/redux/features/cart/cartSlice";
-import { toast } from "./utils/ToastProvider";
+import { ArrowRight, Check } from "lucide-react";
+import AddToCartButton from "./utils/AddToCartButton";
 
-const products = [
+export const products = [
   {
     id: "detox-kadha",
     name: "Detox Kadha",
@@ -36,22 +34,6 @@ const products = [
 ];
 
 export default function OurProducts() {
-  const dispatch = useDispatch();
-
-  const handleAddToCart = (product: (typeof products)[number]) => {
-    if (product.price <= 0) return;
-
-    dispatch(
-      addToCart({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        image: product.image,
-      })
-    );
-    toast.success(`${product.name} added to cart`);
-  };
-
   return (
     <section className="py-10 px-5 bg-gradient-to-b from-white to-blue-50/60">
       <div className="max-w-7xl mx-auto">
@@ -136,15 +118,10 @@ export default function OurProducts() {
                     Explore Product
                   </Link>
 
-                  <button
-                    type="button"
-                    onClick={() => handleAddToCart(product)}
-                    disabled={product.price <= 0}
+                  <AddToCartButton
+                    product={product}
                     className="flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-xl text-xs sm:text-sm font-bold hover:bg-teal-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <ShoppingCart className="w-4 h-4" />
-                    Add to Cart
-                  </button>
+                  />
                 </div>
               </div>
             </div>

@@ -54,8 +54,7 @@ export default function PlanRegistrationModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto bg-slate-950/70 p-4 backdrop-blur-md"
-      role="dialog"
+className="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto scrollbar-hide bg-slate-950/70 p-4 backdrop-blur-md"      role="dialog"
       aria-modal="true"
       aria-labelledby="plan-payment-title"
       onMouseDown={(event) => {
@@ -64,8 +63,8 @@ export default function PlanRegistrationModal({
         }
       }}
     >
-      <div className="relative my-auto max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl">
-        <div className="relative bg-gradient-to-r from-[#102D50] to-[#087F8C] px-7 py-5 text-white">
+      <div className="relative my-auto max-h-[calc(100vh-3rem)] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl scrollbar-hide">
+        <div className="relative bg-gradient-to-r from-[#102D50] to-[#087F8C] px-7 py-2 text-white ">
           <button
             type="button"
             onClick={onClose}
@@ -89,15 +88,15 @@ export default function PlanRegistrationModal({
           </p>
         </div>
 
-        <div className="p-5 sm:p-7">
-          <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+        <div className="p-2 sm:p-4">
+          <div className="rounded-2xl border border-blue-100 bg-blue-50 ">
             <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
               Your Selected Plan
             </p>
             <h3 className="mt-2 text-xl font-bold text-[#102D50]">
               {planName}
             </h3>
-            <div className="mt-4 flex items-center justify-between border-t border-blue-200 pt-4">
+            <div className="mt-4 flex items-center justify-between border-t border-blue-200 pt-2">
               <span className="text-sm text-slate-600">Total Amount</span>
               <span className="text-2xl font-extrabold text-blue-700">
                 {planPrice}
@@ -148,7 +147,7 @@ export default function PlanRegistrationModal({
                       setStep(2);
                     }
                   }}
-                  className="w-full rounded-full bg-blue-600 px-6 py-4 font-bold text-white shadow-lg transition hover:bg-blue-700"
+                  className="w-full rounded-full bg-blue-600 px-4 py-3 font-bold text-white shadow-lg transition hover:bg-blue-700"
                 >
                   Continue to Health Information →
                 </button>
@@ -196,7 +195,7 @@ export default function PlanRegistrationModal({
                     setStep(1);
                   }}
                   disabled={loading}
-                  className="w-full rounded-full border border-slate-300 px-4 py-3 font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                  className="w-full rounded-full border border-slate-300 px-3 py-2 font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
                 >
                   ← Back to Contact Details
                 </button>

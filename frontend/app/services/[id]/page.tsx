@@ -5,6 +5,9 @@ import { carePlans } from "@/app/data/carePlans";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CheckCircle2, Clock3, Sparkles } from "lucide-react";
+import { packageFeatures } from "@/app/plans/page";
+import ProductCheckoutButton from "@/app/components/utils/ProductCheckoutButton";
 
 const services = {
   "1": {
@@ -100,6 +103,13 @@ const membershipBenefits = [
   "Monthly Ask the Expert Session",
   "Exclusive E-books & Educational Resources",
 ];
+
+const PRODUCTS = {
+  "doctor-consultation": {
+    name: "Doctor Consultation",
+    price: 29900, // ₹299 in paise
+  },
+};
 
 export default async function ServicePage({
   params,
@@ -201,42 +211,123 @@ export default async function ServicePage({
                 </p>
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {carePlans.map((plan) => (
-                  <div
-                    key={plan.name}
-                    className={`relative rounded-3xl border  bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl ${
-                      plan.featured
-                        ? "border-blue-500 ring-2 ring-blue-500/20"
-                        : "border-slate-600"
-                    }`}
-                  >
+                  <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+            {carePlans.map((plan) => (
+              <article
+                key={plan.planId}
+                className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl ${
+                  plan.featured
+                    ? "border-blue-500 shadow-blue-100/70 ring-2 ring-blue-500/20"
+                    : "border-slate-200"
+                }`}
+              >
+
+                {/* TOP ACCENT */}
+                <div
+                  className={`h-2 w-full ${
+                    plan.featured
+                      ? "bg-gradient-to-r from-blue-600 to-teal-500"
+                      : "bg-gradient-to-r from-[#164C78] to-[#087F8C]"
+                  }`}
+                />
+
+                <div className="flex flex-1 flex-col p-7">
+
+                  {/* PLAN HEADER */}
+                  <div className="flex items-start justify-between gap-3">
+
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+                      <Clock3 size={27} />
+                    </div>
+
                     {plan.featured && (
-                      <span className="absolute -top-3 left-6 rounded-full bg-blue-600 px-4 py-1 text-xs font-bold text-white">
-                        COMPLETE PLAN
+                      <span className="rounded-full bg-blue-600 px-4 py-2 text-xs font-bold tracking-wide text-white shadow-sm">
+                        <Sparkles
+                          size={13}
+                          className="mr-1 inline"
+                        />
+                        RECOMMENDED
                       </span>
                     )}
 
-                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-2xl">
-                      ◷
-                    </div>
+                  </div>
 
-                    <h3 className="text-lg font-bold text-[#102D50]">
-                      {plan.name}
-                    </h3>
+                  <h3 className="mt-6 text-2xl font-extrabold text-[#102D50]">
+                    {plan.name}
+                  </h3>
 
-                    <p className="mt-4 text-sm text-slate-500">
+                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                    Personalized healthcare monitoring and clinical
+                    guidance to support your wellness journey.
+                  </p>
+
+                  {/* DURATION */}
+                  <div className="mt-6 rounded-2xl bg-[#F1F7FB] border border-red-600  p-4">
+
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       Monitoring Duration
                     </p>
-                    <p className="mt-1 font-semibold text-blue-700">
+
+                    <p className="mt-2 flex items-center gap-2 text-lg font-bold text-[#164C78]">
+                      <Clock3 size={19} />
                       {plan.duration}
                     </p>
 
-                    <div className="my-6 border-t border-slate-100" />
+                  </div>
 
-                    <p className="text-3xl font-extrabold text-blue-600">
+                  {/* PRICE */}
+                  <div className="mt-7">
+
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      Plan Investment
+                    </p>
+
+                    <p className="mt-2 text-4xl font-extrabold tracking-tight text-blue-700">
                       {plan.price}
                     </p>
+
+                    <p className="mt-1 text-xs text-slate-400">
+                      For your selected monitoring plan
+                    </p>
+
+                  </div>
+
+                  {/* FEATURES */}
+                  <div className="my-7 border-t border-slate-100" />
+
+                  <div className="flex-1">
+
+                    <h4 className="mb-5 text-sm font-bold text-[#102D50]">
+                      Package Benefits
+                    </h4>
+
+                    <ul className="space-y-4">
+
+                      {packageFeatures.map((feature) => (
+                        <li
+                          key={feature.title}
+                          className="flex items-start gap-3"
+                        >
+
+                          <CheckCircle2
+                            size={18}
+                            className="mt-0.5 shrink-0 text-teal-600"
+                          />
+
+                          <span className="text-sm leading-5 text-slate-600">
+                            {feature.title}
+                          </span>
+
+                        </li>
+                      ))}
+
+                    </ul>
+
+                  </div>
+
+                  {/* PAYMENT BUTTON */}
+                  <div className="mt-8">
 
                     <PlanPaymentButton
                       planId={plan.planId}
@@ -244,9 +335,20 @@ export default async function ServicePage({
                       planPrice={plan.price}
                       featured={Boolean(plan.featured)}
                     />
+
                   </div>
-                ))}
-              </div>
+
+                  <p className="mt-4 text-center text-xs text-slate-400">
+                    Secure registration and payment
+                  </p>
+
+                </div>
+
+              </article>
+            ))}
+
+          </div>
+
             </div>
           </section>
 
@@ -447,12 +549,14 @@ export default async function ServicePage({
               Clinic.
             </p>
             <p className="mt-5 text-3xl font-extrabold">₹299 Only</p>
-            <Link
-              href="/plans"
-              className="mt-8 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
-            >
-              Book Now →
-            </Link>
+             <ProductCheckoutButton
+                items={[
+                  {
+                    productId: "doctor-consultation",
+                    quantity: 1,
+                  },
+                ]}
+    />
           </section>
         </>
       )}

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "Explore Dr. BRC Clinic@Home personalized online treatment and monitoring plans. Get expert consultations, personalized diet plans and follow-up support.",
 };
 
-const packageFeatures = [
+export const packageFeatures = [
   {
     title: "Preliminary Video Consultation",
     description: "With a qualified doctor",
@@ -123,7 +123,7 @@ export default function PlansPage() {
 
         <div className="mx-auto max-w-7xl">
 
-          <div className="mb-10 text-center">
+          <div className=" text-center">
 
             <span className="text-sm font-bold uppercase tracking-[0.2em] text-teal-700">
               What's Included
@@ -141,51 +141,11 @@ export default function PlansPage() {
 
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-            {packageFeatures.map((feature, index) => {
-              const Icon = feature.icon;
-
-              return (
-                <div
-                  key={feature.title}
-                  className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-lg"
-                >
-
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 transition group-hover:bg-teal-600 group-hover:text-white">
-                    <Icon size={23} />
-                  </div>
-
-                  <div>
-                    <div className="mb-2 flex items-center gap-2">
-                      <span className="text-xs font-bold text-teal-600">
-                        0{index + 1}
-                      </span>
-                      <CheckCircle2
-                        size={15}
-                        className="text-teal-500"
-                      />
-                    </div>
-
-                    <h3 className="font-bold text-[#102D50]">
-                      {feature.title}
-                    </h3>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
-                      {feature.description}
-                    </p>
-                  </div>
-
-                </div>
-              );
-            })}
-
-          </div>
         </div>
       </section>
 
       {/* CARE PLANS */}
-      <section className="px-6 py-16 md:py-20">
+      <section className="px-6 py-2 md:py-20">
 
         <div className="mx-auto max-w-7xl">
 

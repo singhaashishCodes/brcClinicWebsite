@@ -9,8 +9,8 @@ import {
   Leaf,
   Package,
   ShieldCheck,
-  ShoppingCart,
 } from "lucide-react";
+import AddToCartButton from "@/app/components/utils/AddToCartButton";
 
 type ProductDetail = {
   name: string;
@@ -161,13 +161,15 @@ export default async function ProductDetailPage({
               <p className="text-2xl font-bold">
                 ₹{product.price.toLocaleString("en-IN")} only
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-bold text-[#102D50] transition hover:bg-cyan-100"
-              >
-                <ShoppingCart className="w-4 h-4" />
-                Enquire Now
-              </Link>
+              <AddToCartButton
+                product={{
+                  id: slug,
+                  name: product.name,
+                  price: product.price,
+                  image: product.image,
+                }}
+                className="flex items-center justify-center gap-2 bg-blue-600 text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-bold hover:bg-teal-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              />
             </div>
           </div>
 
