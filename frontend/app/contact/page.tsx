@@ -41,7 +41,7 @@ export default function Contact() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/users/contact",
+        "https://brc-clinic-website-37r3.vercel.app/api/users/contact",
         {
           method: "POST",
           headers: {

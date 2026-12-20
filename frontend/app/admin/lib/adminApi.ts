@@ -19,7 +19,7 @@ export interface AdminPageData {
 }
 
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_URL || "https://brc-clinic-website-37r3.vercel.app/";
 
 interface ApiResponse {
   success: boolean;

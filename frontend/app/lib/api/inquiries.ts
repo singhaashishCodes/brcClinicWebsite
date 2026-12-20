@@ -34,7 +34,7 @@ export async function submitInquiry(
 ): Promise<void> {
   let response: Response;
   try {
-    response = await fetch(`http://localhost:5000/api/users/appointment`, {
+    response = await fetch(`https://brc-clinic-website-37r3.vercel.app/api/users/appointment`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
