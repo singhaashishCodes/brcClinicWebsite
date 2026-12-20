@@ -1,0 +1,254 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import {
+  getPaymentErrorMessage,
+  useCreateProductOrderMutation,
+  useVerifyProductPaymentMutation,
+} from "@/app/libs/redux/features/api/paymentApi";
+import { clearCart } from "@/app/libs/redux/features/cart/cartSlice";
+import { toast } from "./ToastProvider";
+
+interface ProductCheckoutButtonProps {
+  items: Array<{ productId: string; quantity: number }>;
+}
+
+function loadRazorpayScript(): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (window.Razorpay) {
+      resolve(true);
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
+export default function ProductCheckoutButton({
+  items,
+}: ProductCheckoutButtonProps) {
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const [createProductOrder] = useCreateProductOrderMutation();
+  const [verifyProductPayment] = useVerifyProductPaymentMutation();
+  const [isOpen, setIsOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [patientName, setPatientName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [shippingAddress, setShippingAddress] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const scriptLoaded = await loadRazorpayScript();
+      if (!scriptLoaded || !window.Razorpay) {
+        throw new Error("Unable to load Razorpay checkout. Please try again.");
+      }
+
+      const orderData = await createProductOrder({
+        patientName: patientName.trim(),
+        phone: phone.trim(),
+        email: email.trim() || undefined,
+        shippingAddress: shippingAddress.trim(),
+        items,
+      }).unwrap();
+
+      const checkout = new window.Razorpay({
+        key: orderData.key,
+        amount: orderData.order.amount,
+        currency: orderData.order.currency,
+        name: "Dr BRC Clinic",
+        description: "Dr BRC Clinic product purchase",
+        order_id: orderData.order.id,
+        prefill: {
+          name: patientName.trim(),
+          email: email.trim(),
+          contact: phone.trim(),
+        },
+        theme: { color: "#2563EB" },
+        modal: {
+          ondismiss: () => setLoading(false),
+        },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            const verification = await verifyProductPayment(response).unwrap();
+            if (!verification.success) {
+              throw new Error(
+                verification.message || "Payment verification failed."
+              );
+            }
+
+            dispatch(clearCart());
+            toast.success("Product payment verified successfully.");
+            router.push(
+              `/payment-success?paymentId=${encodeURIComponent(
+                response.razorpay_payment_id
+              )}`
+            );
+          } catch (verificationError) {
+            const message = getPaymentErrorMessage(
+              verificationError,
+              "Unable to verify your product payment."
+            );
+            setError(message);
+            toast.error(message);
+          } finally {
+            setLoading(false);
+          }
+        },
+      });
+
+      checkout.on("payment.failed", (failure: { error?: { description?: string } }) => {
+        const message =
+          failure.error?.description || "Payment failed. Please try again.";
+        setError(message);
+        toast.error(message);
+        setLoading(false);
+      });
+
+      checkout.open();
+    } catch (checkoutError) {
+      const message = getPaymentErrorMessage(
+        checkoutError,
+        "Unable to start product payment."
+      );
+      setError(message);
+      toast.error(message);
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          setError("");
+          setIsOpen(true);
+        }}
+        className="mt-6 w-full rounded-lg bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800"
+      >
+        Proceed to Checkout
+      </button>
+
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="product-checkout-title"
+        >
+          <form
+            onSubmit={handleSubmit}
+            className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2
+                  id="product-checkout-title"
+                  className="text-xl font-bold text-[#102D50]"
+                >
+                  Product Checkout
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Enter your details to continue to secure payment.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                disabled={loading}
+                aria-label="Close checkout"
+                className="rounded-full px-2 text-2xl text-slate-500 hover:bg-slate-100 disabled:opacity-50"
+              >
+                ×
+              </button>
+            </div>
+
+            <label className="block text-sm font-medium text-slate-700">
+              Full name
+              <input
+                type="text"
+                value={patientName}
+                onChange={(event) => setPatientName(event.target.value)}
+                autoComplete="name"
+                maxLength={100}
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              />
+            </label>
+
+            <label className="block text-sm font-medium text-slate-700">
+              Mobile number
+              <input
+                type="tel"
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+                autoComplete="tel"
+                inputMode="numeric"
+                pattern="[0-9]{10}"
+                maxLength={10}
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              />
+            </label>
+
+            <label className="block text-sm font-medium text-slate-700">
+              Email (optional)
+              <input
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                autoComplete="email"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              />
+            </label>
+
+            <label className="block text-sm font-medium text-slate-700">
+              Complete Address
+              <textarea
+                value={shippingAddress}
+                onChange={(event) => setShippingAddress(event.target.value)}
+                autoComplete="street-address"
+                maxLength={500}
+                rows={3}
+                required
+                placeholder="House/flat, street, area, city, state and PIN code"
+                className="mt-1 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              />
+            </label>
+
+            {error && (
+              <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-lg bg-green-700 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? "Preparing secure payment..." : "Continue to Razorpay"}
+            </button>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Frequently Asked Questions",
+  "description": "Find answers to commonly asked questions about the DIP Diet.",
+  "faqs": [
+    {
+      "id": 1,
+      "question": "Who introduced the DIP Diet?",
+      "answer": "It was introduced by Dr. Biswaroop Roy Chowdhury."
+    },
+    {
+      "id": 2,
+      "question": "What foods are included?",
+      "answer": "Seasonal fruits, raw vegetables, salads, nuts, seeds, sprouts, homemade vegetable soups and simple vegetarian meals."
+    },
+    {
+      "id": 3,
+      "question": "What foods are discouraged?",
+      "answer": "The Dr. BRC approach discourages meat, dairy products, packaged foods, sugary beverages and alcohol."
+    },
+    {
+      "id": 4,
+      "question": "Can it help with weight management?",
+      "answer": "A diet rich in fruits, vegetables and fibre may support weight management. Results vary from person to person."
+    }
+  ]
+}

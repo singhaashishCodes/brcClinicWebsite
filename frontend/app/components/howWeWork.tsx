@@ -129,7 +129,7 @@ export default function HowWeWork() {
           </p>
 
           <Link
-            href="/appointment"
+            href="/services/1"
             className="inline-block bg-white
               text-blue-700 px-8 py-4 rounded-xl
               font-bold hover:bg-blue-50

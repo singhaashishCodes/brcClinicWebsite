@@ -59,17 +59,17 @@ export default function Hero() {
 
             <Link
               href="/services/1"
-              className="inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-7 py- rounded-xl font-bold text-center shadow-lg shadow-blue-200 hover:bg-blue-700 hover:-translate-y-1 transition duration-300"
-            >
+              className="inline-flex items-center justify-center gap-2 border-2 border-blue-400 bg-blue-600 text-white px-7 py-4 rounded-xl font-bold text-center hover:border-blue-600 hover:bg-blue-50 transition duration-300"            >
               Book Your Appointment
               <span>→</span>
             </Link>
 
             <Link
-              href="/services"
-              className="inline-flex items-center justify-center gap-2 border-2 border-blue-200 bg-white text-blue-700 px-7 py-4 rounded-xl font-bold text-center hover:border-blue-600 hover:bg-blue-50 transition duration-300"
+              href="https://wa.me/99929292292"
+              target="_blank"
+              className="inline-flex items-center justify-center gap-2 border-2 border-blue-400 bg-white text-blue-700 px-7 py-4 rounded-xl font-bold text-center hover:border-blue-600 hover:bg-blue-50 transition duration-300"
             >
-              Explore Our Services
+              Chat with Us on WhatsApp
               <span>↗</span>
             </Link>
 

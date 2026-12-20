@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import MeetOurTeam from "../components/meetOurTeam";
 
 const values = [
   {
@@ -120,7 +121,7 @@ export default function AboutPage() {
               health journey.
             </p>
 
-            <Link href="/appointment"
+            <Link href="/contact"
               className="inline-block bg-blue-600
               text-white px-8 py-4 rounded-xl
               font-semibold hover:bg-blue-700
@@ -349,6 +350,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <MeetOurTeam />
 
       {/* WHY CHOOSE US */}
       <section className=" px-6 pb-8">

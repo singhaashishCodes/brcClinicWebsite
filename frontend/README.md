@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Inquiry form API
+
+The inquiry and appointment forms submit to the same-origin Next.js route at
+`/api/inquiries`. That route validates the request and forwards it to the backend:
+
+- Contact: `POST /api/users/contact`
+- Appointment: `POST /api/users/appointment`
+
+Set `API_BASE_URL` to the backend origin (for example, `http://localhost:5000`)
+in `frontend/.env.local` for local development. Configure the same server-only
+variable to your deployed backend origin in production. Do not use a
+`NEXT_PUBLIC_` prefix; the browser talks only to the Next.js route.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
