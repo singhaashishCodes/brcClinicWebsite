@@ -9,7 +9,7 @@ export default function FloatingWhatsApp() {
     <div className="bg-dark-500">
       <div className="fixed inset-x-4 bottom-1 z-[60] flex gap-3 sm:hidden">
         <Link
-          href="/plan"
+          href="/plans"
           className="flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md bg-blue-700 px-3 text-center text-sm font-bold text-white shadow-lg transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
         >
           <CalendarCheck className="h-5 w-5 shrink-0" aria-hidden="true" />

@@ -2,6 +2,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const cors = require("cors");
 
 const connectDB = require("./config/db");
@@ -19,7 +20,7 @@ app.use(cors({
     "x-admin-setup-secret"
   ]
 }));
-
+app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 
 // API Routes

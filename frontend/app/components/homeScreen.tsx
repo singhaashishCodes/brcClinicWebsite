@@ -59,13 +59,13 @@ export default function Hero() {
 
             <Link
               href="/services/1"
-              className="inline-flex items-center justify-center gap-2 border-2 border-blue-400 bg-blue-600 text-white px-7 py-4 rounded-xl font-bold text-center hover:border-blue-600 hover:bg-blue-50 transition duration-300"            >
+              className="inline-flex items-center justify-center gap-2 border-2 border-blue-400 bg-blue-600 text-white px-7 py-4 rounded-xl font-bold text-center hover:border-blue-600 hover:bg-blue-50 transition duration-300 hover:text-blue-600"            >
               Book Your Appointment
               <span>→</span>
             </Link>
 
             <Link
-              href="https://wa.me/99929292292"
+              href="https://wa.me/9256779372"
               target="_blank"
               className="inline-flex items-center justify-center gap-2 border-2 border-blue-400 bg-white text-blue-700 px-7 py-4 rounded-xl font-bold text-center hover:border-blue-600 hover:bg-blue-50 transition duration-300"
             >

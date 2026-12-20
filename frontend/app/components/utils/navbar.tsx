@@ -3,16 +3,25 @@
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
-import NavLink from "next/link";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSelector } from "react-redux";
-import { ShoppingCart } from "lucide-react";
+import {
+  ShoppingCart,
+  Menu,
+  X,
+  CalendarCheck,
+  ChevronRight,
+} from "lucide-react";
 
 function NavbarContent() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const cartItems = useSelector((state: { cart: { items: { quantity: number }[] } }) => state.cart.items );
+  const cartItems = useSelector(
+    (state: { cart: { items: { quantity: number }[] } }) =>
+      state.cart.items
+  );
 
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -30,147 +39,176 @@ function NavbarContent() {
   ];
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className="w-full bg-white shadow-sm sticky top-0 z-50 border-b border-blue-50">
-      <div className="max-w-7xl mx-auto px-5 lg:px-2">
-        <div className="flex items-center justify-between h-20">
+    <nav className="sticky top-0 z-50 w-full border-b border-blue-100 bg-white/95 shadow-sm backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-5">
+
+        {/* MAIN NAVBAR */}
+        <div className="flex h-16 items-center justify-between gap-3 sm:h-20">
 
           {/* LOGO */}
-          <NavLink href="/" className="flex items-center shrink-0">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex shrink-0 items-center"
+          >
             <Image
               src="/assets/logo.png"
-              alt="DR BRC CLINIC"
+              alt="Dr BRC Clinic"
               width={180}
               height={60}
               priority
-              className="h-10 w-auto object-contain"
+              className="h-9 w-auto object-contain sm:h-11"
             />
-          </NavLink>
+          </Link>
 
           {/* DESKTOP NAVIGATION */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
             {navLinks.map((link) => (
-              <NavLink
+              <Link
                 key={link.name}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`relative text-sm font-semibold transition duration-300 group py-2 ${
-                  isActive(link.href) ? "text-blue-700" : "text-gray-600 hover:text-blue-600"
+                className={`group relative whitespace-nowrap py-2 text-sm font-semibold transition ${
+                  isActive(link.href)
+                    ? "text-blue-700"
+                    : "text-gray-600 hover:text-blue-700"
                 }`}
               >
                 {link.name}
 
                 <span
-                  className={`absolute left-0 bottom-0 h-[2px] bg-blue-600 rounded-full transition-all duration-300 ${
-                    isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"
+                  className={`absolute bottom-0 left-0 h-0.5 rounded-full bg-blue-600 transition-all duration-300 ${
+                    isActive(link.href)
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
                   }`}
                 />
-              </NavLink>
+              </Link>
             ))}
           </div>
 
-          {/* RIGHT ACTIONS */}
-          <div className="hidden lg:flex items-center gap-5 shrink-0">
+          {/* DESKTOP ACTIONS */}
+          <div className="hidden shrink-0 items-center gap-5 xl:flex">
 
-            {/* CART ICON */}
-            <NavLink
+            <Link
               href="/cart"
               aria-label={`Shopping cart with ${cartCount} items`}
-              className="relative flex items-center justify-center text-blue-900 hover:text-blue-600 transition"
+              className="relative text-blue-900 transition hover:text-teal-600"
             >
-              <ShoppingCart className="h-6 w-6" aria-hidden="true" />
+              <ShoppingCart className="h-6 w-6" />
 
               {cartCount > 0 && (
-                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-teal-600 text-white text-[10px] font-bold">
+                <span className="absolute -right-3 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-600 px-1 text-[10px] font-bold text-white">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
-            </NavLink>
+            </Link>
 
-            {/* APPOINTMENT */}
-            <NavLink
+            <Link
               href="/services/1"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition duration-300"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blue-800 hover:shadow-lg"
             >
+              <CalendarCheck className="h-4 w-4" />
               Book Appointment
-              <span>→</span>
-            </NavLink>
+              <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          {/* MOBILE ACTIONS */}
-          <div className="lg:hidden flex items-center gap-5">
+          {/* MOBILE / TABLET ACTIONS */}
+          <div className="flex shrink-0 items-center gap-4 xl:hidden">
 
-            {/* MOBILE CART */}
-            <NavLink
+            {/* CART */}
+            <Link
               href="/cart"
               aria-label={`Shopping cart with ${cartCount} items`}
-              className="relative flex items-center text-blue-900"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full text-blue-900 transition hover:bg-blue-50"
             >
-              <ShoppingCart className="h-6 w-6" aria-hidden="true" />
+              <ShoppingCart className="h-5 w-5 sm:h-6 sm:w-6" />
 
               {cartCount > 0 && (
-                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-teal-600 text-white text-[10px] font-bold">
+                <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-teal-600 px-1 text-[10px] font-bold text-white">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
-            </NavLink>
+            </Link>
 
-            {/* MOBILE MENU BUTTON */}
+            {/* MENU TOGGLE */}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="text-blue-900 text-3xl focus:outline-none"
-              aria-label="Toggle navigation menu"
+              className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-900 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
             >
-              {menuOpen ? "×" : "☰"}
+              {menuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* MOBILE NAVIGATION */}
+        {/* MOBILE / TABLET MENU */}
         {menuOpen && (
           <div
             id="mobile-navigation"
-            className="lg:hidden border-t border-gray-100 py-5 space-y-4"
+            className="border-t border-gray-100 py-4 xl:hidden"
           >
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={`inline-block font-semibold transition py-1 border-b-2 ${
-                  isActive(link.href)
-                    ? "text-blue-700 border-blue-600"
-                    : "text-gray-700 border-transparent hover:text-blue-600"
-                }`}
+            <div className="flex flex-col gap-1">
+
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold transition ${
+                    isActive(link.href)
+                      ? "bg-blue-50 text-blue-700"
+                      : "text-gray-700 hover:bg-gray-50 hover:text-blue-700"
+                  }`}
+                >
+                  {link.name}
+                  <ChevronRight className="h-4 w-4 opacity-50" />
+                </Link>
+              ))}
+
+              {/* MOBILE CART DETAILS */}
+              <Link
+                href="/cart"
+                onClick={closeMenu}
+                className="mt-2 flex items-center justify-between rounded-lg bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-800"
               >
-                {link.name}
-              </NavLink>
-            ))}
+                <span className="flex items-center gap-2">
+                  <ShoppingCart className="h-5 w-5" />
+                  Shopping Cart
+                </span>
 
-            <NavLink
-              href="/cart"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-between text-blue-800 font-semibold py-2"
-            >
-              Shopping Cart
-              <span className="bg-teal-50 text-teal-700 px-3 py-1 rounded-full text-xs">
-                {cartCount} Items
-              </span>
-            </NavLink>
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold">
+                  {cartCount} Items
+                </span>
+              </Link>
 
-            <NavLink
-              href="/plan"
-              onClick={() => setMenuOpen(false)}
-              className="block text-center bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-semibold transition"
-            >
-              Book Appointment →
-            </NavLink>
+              {/* APPOINTMENT BUTTON */}
+              <Link
+                href="/services/1"
+                onClick={closeMenu}
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-blue-800"
+              >
+                <CalendarCheck className="h-5 w-5" />
+                Book Appointment
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         )}
       </div>
@@ -180,7 +218,14 @@ function NavbarContent() {
 
 export default function Navbar() {
   return (
-    <Suspense fallback={<nav className="h-20 w-full bg-white" aria-hidden="true" />}>
+    <Suspense
+      fallback={
+        <nav
+          className="h-16 w-full bg-white sm:h-20"
+          aria-hidden="true"
+        />
+      }
+    >
       <NavbarContent />
     </Suspense>
   );

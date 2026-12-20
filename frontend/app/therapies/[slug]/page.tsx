@@ -618,7 +618,7 @@ export default async function TherapyDetailPage({
             </p>
 
             <Link
-              href="/plan"
+              href="/plans"
               className="mt-8 inline-flex rounded-full bg-white px-7 py-3 font-bold text-[#102D50] transition hover:bg-cyan-100"
             >
               Book a Consultation →

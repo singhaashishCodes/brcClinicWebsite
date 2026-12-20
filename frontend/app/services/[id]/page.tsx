@@ -201,7 +201,7 @@ export default async function ServicePage({
                 </p>
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {carePlans.map((plan) => (
                   <div
                     key={plan.name}
@@ -311,7 +311,7 @@ export default async function ServicePage({
                 team.
               </p>
               <Link
-                href="/appointment"
+                href="/plans"
                 className="mt-8 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
               >
                 Register Now →
@@ -448,7 +448,7 @@ export default async function ServicePage({
             </p>
             <p className="mt-5 text-3xl font-extrabold">₹299 Only</p>
             <Link
-              href="/appointment"
+              href="/plans"
               className="mt-8 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
             >
               Book Now →
@@ -514,7 +514,7 @@ export default async function ServicePage({
                   part of your lifestyle.
                 </p>
                 <Link
-                  href="/appointment"
+                  href="/plans"
                   className="mt-9 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
                 >
                   Register Today →

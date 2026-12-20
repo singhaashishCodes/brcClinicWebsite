@@ -17,7 +17,6 @@ const currentYear = 2026;
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
-  { name: "Our Doctors", href: "/doctors" },
   { name: "Our Services", href: "/services" },
   { name: "Our Products", href: "/products" },
   { name: "Contact Us", href: "/contact" },
@@ -29,7 +28,7 @@ const therapies = [
   { name: "DIP Diet", href: "/therapies/dip-diet" },
   { name: "Panchakarma", href: "/therapies/panchakarma" },
   { name: "Zero Volt Therapy", href: "/therapies/zero-volt-therapy" },
-  { name: "Living Water Therapy", href: "/therapies/living-water-therapy" },
+ 
 ];
 
 export default function Footer() {

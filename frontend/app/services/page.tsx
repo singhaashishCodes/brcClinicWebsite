@@ -76,14 +76,14 @@ export default function ServicesPage() {
 
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              href="/plan"
+              href="/plans"
               className="rounded-full bg-white px-8 py-4 font-semibold text-[#102D50] transition hover:bg-cyan-100"
             >
               Book Online Consultation →
             </Link>
 
             <Link
-            href="https://wa.me/99929292292"
+            href="https://wa.me/9256779372"
                 target="_blank"
                 rel="noopener noreferrer"
               className="rounded-full border border-white/60 px-8 py-4 font-semibold text-white transition hover:bg-white/10"
@@ -241,7 +241,7 @@ export default function ServicesPage() {
           </p>
 
           <Link
-            href="/plan"
+            href="/plans"
             className="mt-8 inline-flex rounded-full bg-white px-9 py-4 font-bold text-[#102D50] transition hover:bg-cyan-100"
           >
             Book an Appointment →
