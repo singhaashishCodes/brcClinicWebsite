@@ -81,7 +81,7 @@ export interface VerifyPaymentResponse {
 }
 
 const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "https://brc-clinic-website-37r3.vercel.app/"
+  process.env.NEXT_PUBLIC_API_URL || "https://brc-clinic-website-37r3.vercel.app"
 ).replace(/\/$/, "");
 
 const paymentApi = apiSlice.injectEndpoints({
