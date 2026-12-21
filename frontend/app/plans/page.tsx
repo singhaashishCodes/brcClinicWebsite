@@ -165,7 +165,7 @@ export default function PlansPage() {
 
           </div>
 
-          <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-4">
 
             {carePlans.map((plan) => (
               <article

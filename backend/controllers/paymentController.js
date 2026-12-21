@@ -24,6 +24,11 @@ const PLANS = {
     duration: 60,
     amount: 11500,
   },
+   essential: {
+    name: "Essential Care Plan",
+    duration: 5,
+    amount: 1000,
+  },
 };
 
 const PRODUCTS = {
@@ -39,6 +44,10 @@ const PRODUCTS = {
     name: "Doctor Consultation",
     amount: 299,
   },
+   "premium-health-membership": {
+     name: "Premium Health Membership (Annual)",
+     amount: 999,
+   },
 };
 
 

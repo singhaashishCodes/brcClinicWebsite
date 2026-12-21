@@ -57,6 +57,7 @@ const paymentSchema = new mongoose.Schema(
         "mid",
         "complete",
         "product_purchase",
+        "essential"
       ],
     },
 

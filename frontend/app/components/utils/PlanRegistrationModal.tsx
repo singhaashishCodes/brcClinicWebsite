@@ -130,6 +130,35 @@ className="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center
               </span>
             </div>
 
+            <div className="flex justify-between">
+              {step === 2 ? (
+                <button
+                  type="button"
+                  onClick={() => setStep(1)}
+                  disabled={loading}
+                  className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                >
+                  ← Back
+                </button>
+              ) : (
+                <span />
+              )}
+
+              {step === 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isFormValid()) {
+                      setStep(2);
+                    }
+                  }}
+                  className="rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow transition hover:bg-blue-700"
+                >
+                  Next →
+                </button>
+              )}
+            </div>
+
             {step === 1 ? (
               <>
                 <ContactDetailsForm
@@ -140,17 +169,6 @@ className="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center
                   onPhoneChange={setPhone}
                   onEmailChange={setEmail}
                 />
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (isFormValid()) {
-                      setStep(2);
-                    }
-                  }}
-                  className="w-full rounded-full bg-blue-600 px-4 py-3 font-bold text-white shadow-lg transition hover:bg-blue-700"
-                >
-                  Continue to Health Information →
-                </button>
               </>
             ) : (
               <>
@@ -189,16 +207,6 @@ className="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center
                   }}
                 />
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStep(1);
-                  }}
-                  disabled={loading}
-                  className="w-full rounded-full border border-slate-300 px-3 py-2 font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
-                >
-                  ← Back to Contact Details
-                </button>
                 <p className="text-center text-xs text-slate-400">
                   Online payment securely powered by Razorpay.
                 </p>

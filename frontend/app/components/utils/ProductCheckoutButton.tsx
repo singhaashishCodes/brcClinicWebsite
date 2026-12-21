@@ -13,6 +13,7 @@ import { toast } from "./ToastProvider";
 
 interface ProductCheckoutButtonProps {
   items: Array<{ productId: string; quantity: number }>;
+  buttonLabel?: string;
 }
 
 function loadRazorpayScript(): Promise<boolean> {
@@ -32,6 +33,7 @@ function loadRazorpayScript(): Promise<boolean> {
 
 export default function ProductCheckoutButton({
   items,
+  buttonLabel = "Proceed to Checkout",
 }: ProductCheckoutButtonProps) {
   const router = useRouter();
   const dispatch = useDispatch();
@@ -44,6 +46,15 @@ export default function ProductCheckoutButton({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [shippingAddress, setShippingAddress] = useState("");
+ const checkoutTitle = items.some(
+  (item) => item.productId === "doctor-consultation"
+)
+  ? "Consultation Checkout"
+  : items.some(
+      (item) => item.productId === "premium-health-membership"
+    )
+  ? "Premium Membership Checkout"
+  : "Product Checkout";
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -143,7 +154,7 @@ export default function ProductCheckoutButton({
         }}
         className="mt-6 w-full rounded-lg bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800"
       >
-        Proceed to Checkout
+        {buttonLabel}
       </button>
 
       {isOpen && (
@@ -155,15 +166,15 @@ export default function ProductCheckoutButton({
         >
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl"
+            className="max-h-[calc(100vh-2rem)] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
+            <div className="flex items-start gap-2 ">
+              <div className="flex-1 ">
                 <h2
                   id="product-checkout-title"
                   className="text-xl font-bold text-[#102D50]"
                 >
-                  Product Checkout
+                  {checkoutTitle}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Enter your details to continue to secure payment.
@@ -174,7 +185,7 @@ export default function ProductCheckoutButton({
                 onClick={() => setIsOpen(false)}
                 disabled={loading}
                 aria-label="Close checkout"
-                className="rounded-full px-2 text-2xl text-slate-500 hover:bg-slate-100 disabled:opacity-50"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-slate-500 hover:bg-slate-100 disabled:opacity-50"
               >
                 ×
               </button>

@@ -6,20 +6,12 @@ const protect = async (req, res, next) => {
   try {
     let token;
 
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer ")
-    ) {
+    // First check cookie
+    token = req.cookies?.adminToken;
+
+    // Fallback: Authorization header
+    if (!token && req.headers.authorization?.startsWith("Bearer ")) {
       token = req.headers.authorization.split(" ")[1];
-    }
-
-    if (!token && req.headers.cookie) {
-      const adminCookie = req.headers.cookie
-        .split(";")
-        .map((cookie) => cookie.trim())
-        .find((cookie) => cookie.startsWith("adminToken="));
-
-      token = adminCookie?.slice("adminToken=".length);
     }
 
     if (!token) {
@@ -29,10 +21,7 @@ const protect = async (req, res, next) => {
       });
     }
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const admin = await Admin.findById(decoded.id)
       .select("-password");
@@ -49,6 +38,8 @@ const protect = async (req, res, next) => {
     next();
 
   } catch (error) {
+    console.error("Admin Auth Error:", error.message);
+
     return res.status(401).json({
       success: false,
       message: "Invalid or expired token"
