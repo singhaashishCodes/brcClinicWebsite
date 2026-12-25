@@ -44,95 +44,81 @@ export default function AboutPage() {
   return (
     <main className="bg-white">
       {/* WHO WE ARE */}
-      <section className="py-20 px-6">
+    <section className="px-6 py-20">
+  <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2">
 
-        <div className="max-w-7xl mx-auto grid
-          grid-cols-1 lg:grid-cols-2 gap-14
-          items-center">
+    {/* IMAGE */}
+    <div className="relative">
+      <div className="absolute inset-0 rotate-3 rounded-3xl bg-blue-100" />
 
-          {/* IMAGE */}
-          <div className="relative">
+      <div className="relative overflow-hidden rounded-3xl shadow-xl">
+        <Image
+          src="/assets/heroSection.jpeg"
+          alt="Dr Biswaroop Roy Chowdhury (Dr BRC)"
+          width={500}
+          height={600}
+          className="h-[350px] w-full object-contain md:h-[480px]"
+        />
+      </div>
 
-            <div className="absolute inset-0
-              bg-blue-100 rounded-3xl rotate-3">
-            </div>
+      <div className="absolute -bottom-6 -right-3 rounded-2xl bg-blue-700 p-5 text-white shadow-xl md:-right-6">
+        <p className="text-lg font-bold">DR. BRC</p>
+        <p className="text-sm text-blue-100">
+          Health Expert & Researcher
+        </p>
+      </div>
+    </div>
 
-            <div className="relative rounded-3xl
-              overflow-hidden shadow-xl">
-              <Image
-                src="/assets/heroSection.jpeg"
-                alt="DR BRC Clinic"
-                width={500}
-                height={600}
-                className="w-full h-[350px]
-                  md:h-[480px] object-fit"
-              />
-            </div>
+    {/* TEXT */}
+    <div className="mt-6 space-y-6 lg:mt-0">
 
-            <div className="absolute -bottom-6
-              -right-3 md:-right-6 bg-blue-700
-              text-white rounded-2xl p-5 shadow-xl">
-              <p className="font-bold text-lg">
-                DR BRC CLINIC
-              </p>
-              <p className="text-blue-100 text-sm">
-                Your Health, Our Priority
-              </p>
-            </div>
+      <span className="text-sm font-bold tracking-widest text-blue-600">
+        MEET OUR FOUNDER
+      </span>
 
-          </div>
+      <h2 className="text-3xl font-bold leading-tight text-blue-950 md:text-5xl">
+        Who is{" "}
+        <span className="text-blue-600">
+          Dr. BRC?
+        </span>
+      </h2>
 
-          {/* TEXT */}
-          <div className="space-y-6 mt-6 lg:mt-0">
+      <p className="text-lg leading-relaxed text-gray-600">
+        Dr Biswaroop Roy Chowdhury (Dr BRC) is a globally recognized
+        health expert, author, and researcher known for his pioneering
+        work in lifestyle disease reversal.
+      </p>
 
-            <span className="text-blue-600
-              font-bold tracking-widest text-sm">
-              WHO WE ARE
-            </span>
+      <p className="leading-relaxed text-gray-600">
+        Holding a Ph.D. in Diabetes and Chronic Kidney Disease, he has
+        dedicated his life to promoting natural, medicine-free healing
+        through education and research.
+      </p>
 
-            <h2 className="text-3xl md:text-5xl
-              font-bold text-blue-950 leading-tight">
-              Caring For People,
-              <span className="text-blue-600">
-                {" "}Supporting Better Health
-              </span>
-            </h2>
+      <p className="leading-relaxed text-gray-600">
+        He is the Founder of Dr BRC Clinics & Hospitals and has authored
+        over 50+ books on health and wellness. As the Chief Editor of
+        India Book of Records, Dr BRC continues to inspire millions
+        toward his vision of:
+      </p>
 
-            <p className="text-gray-600
-              leading-relaxed text-lg">
-              At DR BRC Clinic, we believe that
-              healthcare should begin with listening,
-              understanding and caring for every
-              individual.
-            </p>
+      {/* VISION */}
+      <div className="rounded-xl border-l-4 border-blue-600 bg-blue-50 p-5">
+        <p className="text-lg font-bold leading-relaxed text-blue-900">
+          "Freedom from Drugs, Doctors & Diseases."
+        </p>
+      </div>
 
-            <p className="text-gray-600 leading-relaxed">
-              Our approach focuses on understanding
-              individual health concerns, lifestyle
-              factors and wellness needs. We aim to
-              provide personalized healthcare guidance
-              in a welcoming and supportive environment.
-            </p>
+      <Link
+        href="/plans"
+        className="inline-flex items-center rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700"
+      >
+        Explore Our Care Plans →
+      </Link>
 
-            <p className="text-gray-600 leading-relaxed">
-              We introduce different healthcare and
-              wellness approaches to help individuals
-              make informed decisions about their
-              health journey.
-            </p>
-
-            <Link href="/plans"
-              className="inline-block bg-blue-600
-              text-white px-8 py-4 rounded-xl
-              font-semibold hover:bg-blue-700
-              transition">
-              Consult Our Clinic →
-            </Link>
-
-          </div>
-
-        </div>
-      </section>
+    </div>
+  </div>
+</section>
 
 
       {/* MISSION & VISION */}
@@ -353,7 +339,7 @@ export default function AboutPage() {
       <MeetOurTeam />
 
       {/* WHY CHOOSE US */}
-      <section className=" px-6 pb-8">
+      <section className=" py-4 px-6 pb-8">
 
         <div className="max-w-7xl mx-auto
           text-center">

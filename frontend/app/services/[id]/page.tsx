@@ -182,17 +182,20 @@ export default async function ServicePage({
                       </div>
 
                       {/* FEATURES */}
-                      <div className="my-7 border-t border-slate-100" />
+                      <div className=" border-t border-slate-100" />
+
+                      {/* DYNAMIC PLAN FEATURES */}
+                      <div className="my-2 border-t border-slate-100" />
 
                       <div className="flex-1">
                         <h4 className="mb-5 text-sm font-bold text-[#102D50]">
-                          Package Benefits
+                          Plan Features
                         </h4>
 
                         <ul className="space-y-4">
-                          {packageFeatures.map((feature) => (
+                          {plan.features?.map((feature, index) => (
                             <li
-                              key={feature.title}
+                              key={`${plan.planId}-${index}`}
                               className="flex items-start gap-3"
                             >
                               <CheckCircle2
@@ -201,7 +204,7 @@ export default async function ServicePage({
                               />
 
                               <span className="text-sm leading-5 text-slate-600">
-                                {feature.title}
+                                {feature}
                               </span>
                             </li>
                           ))}
@@ -337,6 +340,29 @@ export default async function ServicePage({
             </div>
           </section>
 
+          <section className="bg-gradient-to-r from-[#102D50] to-[#087F8C] px-6 py-16 text-center text-white">
+            <h2 className="text-3xl font-bold md:text-4xl">
+              Book Your Consultation Today!
+            </h2>
+            <p className="mt-4 text-blue-100">
+              Get professional guidance for your health journey with Dr. BRC
+              Clinic.
+            </p>
+            <p className="mt-5 text-3xl font-extrabold">₹299 Only</p>
+            <div>
+              <div className="mt-8 flex items-center justify-center gap-4 w-[200px] mx-auto">
+                <ProductCheckoutButton
+                  items={[
+                    {
+                      productId: "doctor-consultation",
+                      quantity: 1,
+                    },
+                  ]}
+                />
+              </div>
+            </div>
+          </section>
+
           <section className="px-6 py-2">
             <div className="mx-auto max-w-5xl rounded-[2rem] border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-7 shadow-sm md:p-10">
               <div className="flex items-center gap-3">
@@ -369,40 +395,11 @@ export default async function ServicePage({
                       The consultation fee does not include a diet plan. Charges
                       for a customized diet plan will be extra.
                     </p>
-                    <p className="mt-2 text-sm leading-7 text-slate-500">
-                      (उपरोक्त परामर्श शुल्क में कोई आहार योजना शामिल नहीं है।
-                      अनुकूलित आहार योजना के लिए शुल्क अतिरिक्त होगा।)
-                    </p>
                   </div>
                 </div>
 
                 <div className="flex gap-4">
                   <span className="font-bold text-amber-600">03</span>
-                  <div>
-                    <p className="leading-7 text-slate-700">
-                      If your payment is deducted but you are not redirected to
-                      the DAM Form, please send your payment screenshot to
-                      WhatsApp.
-                    </p>
-                    <a
-                      href="https://wa.me/919256779372"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-green-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-green-700"
-                    >
-                      WhatsApp: 9256779372 →
-                    </a>
-                    <p className="mt-2 text-sm leading-7 text-slate-500">
-                      (यदि भुगतान कट जाता है लेकिन आपको DAM Form पर रीडायरेक्ट
-                      नहीं किया जाता है, तो कृपया WhatsApp के माध्यम से अपना
-                      भुगतान स्क्रीनशॉट 9256779372 पर भेजें। हम आपको DAM Form
-                      भेज देंगे।)
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <span className="font-bold text-amber-600">04</span>
                   <p className="leading-7 text-slate-700">
                     We do not provide emergency services. In case of a medical
                     emergency, please contact local emergency services or visit
@@ -412,137 +409,114 @@ export default async function ServicePage({
               </div>
             </div>
           </section>
-
-          <section className="bg-gradient-to-r from-[#102D50] to-[#087F8C] px-6 py-16 text-center text-white">
-            <h2 className="text-3xl font-bold md:text-4xl">
-              Book Your Consultation Today!
-            </h2>
-            <p className="mt-4 text-blue-100">
-              Get professional guidance for your health journey with Dr. BRC
-              Clinic.
-            </p>
-            <p className="mt-5 text-3xl font-extrabold">₹299 Only</p>
-            <div>
-              <div className="mt-8 flex items-center justify-center gap-4 w-[200px] mx-auto">
-                <ProductCheckoutButton
-                  items={[
-                    {
-                      productId: "doctor-consultation",
-                      quantity: 1,
-                    },
-                  ]}
-                />
-              </div>
-            </div>
-          </section>
         </>
       )}
 
       {/* SERVICE 3: HEALTH CLUB */}
       {id === "3" && (
         <>
-          <section className="bg-white px-6 py-20">
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-12 text-center">
-                <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-                  Your Membership Benefits
-                </p>
-                <h2 className="mt-3 text-3xl font-bold text-[#102D50] md:text-4xl">
-                  What You Get as a Member
-                </h2>
-                <p className="mt-4 text-slate-500">
-                  Explore educational resources and activities included in your
-                  membership.
-                </p>
-              </div>
+          <section className="bg-[#F6FAFC] px-6 py-2 border-t border-slate-200 shadow-sm hover:shadow-md transition duration-300 hover:scale-[1.01]">
 
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {membershipBenefits.map((benefit, index) => (
-                  <div
-                    key={benefit}
-                    className="group rounded-3xl border border-slate-600 bg-[#F7FAFC] border-l-4 border-l-blue-500 p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-lg"
+            <div className="mx-auto max-w-md">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
+                 <section
+                    aria-label="Membership coupon promotion"
+                    className="bg-amber-400 px-4 py-3 font-semibold text-[#102D50]"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-xl font-bold text-blue-700 transition group-hover:bg-blue-600 group-hover:text-white border-2 ">
-                      ✓
-                    </div>
-                    <p className="mt-5 text-base font-semibold leading-7 text-[#102D50]">
-                      {benefit}
+                    <marquee
+                      aria-hidden="true"
+                      behavior="scroll"
+                      direction="left"
+                      scrollAmount={6}
+                    >
+                      Use coupon code BRC1000 to save ₹1,000 on membership — for the first
+                      200 members!
+                    </marquee>
+                    <p className="sr-only">
+                      Use coupon code BRC1000 to save ₹1,000 on membership, for the first
+                      200 members.
                     </p>
-                    <p className="mt-3 text-xs font-bold tracking-widest text-blue-600">
-                      BENEFIT 0{index + 1}
+                  </section>
+                {/* HEADER */}
+                <div className="border-b border-slate-100 p-7 text-center">
+                  <span className="inline-block rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold text-blue-700">
+                    Individual Annual Plan
+                  </span>
+
+                  <h2 className="mt-2 text-2xl font-bold text-[#102D50]">
+                    Premium Health Membership
+                  </h2>
+
+                  <p className=" text-sm text-slate-500">
+                    Your partner in everyday health and wellness.
+                  </p>
+
+                  {/* PRICE */}
+                  <div className="mt-1">
+                    <p className="text-4xl font-extrabold text-[#087F8C]">
+                      ₹6000
+                    </p>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Per person / 12 months
                     </p>
                   </div>
-                ))}
-              </div>
-            </div>
-          </section>
+                </div>
 
-          <section className="px-6 py-2 bg-white">
-            <div className="mx-auto max-w-md overflow-hidden rounded-[22px] border border-gray-800 bg-black px-5 py-6 text-white shadow-2xl">
-              {/* Membership Header */}
-              <div className="text-center">
-                <span className="inline-block rounded-full bg-green-950/70 px-3 py-1 text-xs font-semibold text-green-500">
-                  Individual Annual Plan
-                </span>
+                 
 
-                <h2 className="mt-3 text-2xl font-bold tracking-tight">
-                  Premium Health Membership
-                </h2>
+                {/* BENEFITS */}
+                <div className="px-7">
+                  <h3 className="mb-5 text-base font-bold text-[#102D50]">
+                    Membership Benefits
+                  </h3>
 
-                <p className="mt-2 text-3xl font-extrabold text-green-500">
-                  ₹999
-                </p>
+                  <ul className="space-y-4">
+                    {[
+                      "Unlimited acute-problem consultations",
+                      "General diet recommendations",
+                      "Personal circadian chart",
+                      "Free health education e-books",
+                      "Educational resources covering 150+ health conditions",
+                      "Latest health education and updates",
+                      "Health information learning techniques",
+                    ].map((benefit, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <CheckCircle2
+                          size={18}
+                          className="mt-0.5 shrink-0 text-teal-600"
+                        />
+                        <span className="text-sm leading-6 text-slate-600">
+                          {benefit}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <p className="text-sm text-gray-400">/ year</p>
-
-                <p className="mt-1 text-sm text-gray-400">
-                  Only ₹999 for one person for 12 months
-                </p>
-              </div>
-
-              <div className="my-6 border-t border-gray-800" />
-
-              {/* Membership Benefits */}
-              <div className="space-y-4 text-sm leading-6 text-gray-200">
-                {[
-                  "Unlimited acute-problem consultations",
-                  "General diet recommendations",
-                  "Personal circadian chart",
-                  "Free health education e-books",
-                  "Educational resources covering 150+ health conditions",
-                  "Latest health education and updates",
-                  "Health information learning techniques",
-                ].map((benefit, index) => (
-                  <div key={index} className="flex items-start gap-3">
-                    <span className="mt-1 flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-green-500 text-[9px] font-bold text-black">
-                      ✓
-                    </span>
-                    <span>{benefit}</span>
+                  {/* DISCLAIMER */}
+                  <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                    <p className="text-sm font-semibold text-amber-800">
+                      Important Information
+                    </p>
+                    <p className=" text-sm leading-6 text-slate-600">
+                      Chronic disease treatment programmes are not included. 
+                    </p>
                   </div>
-                ))}
+
+                  {/* CTA */}
+                  <div className="">
+                    <ProductCheckoutButton
+                      items={[
+                        { productId: "premium-health-membership", quantity: 1 },
+                      ]}
+                      buttonLabel="Become a Member – ₹6000"
+                    />
+                  </div>
+
+                  <p className="m-3 text-center text-xs text-slate-400">
+                    Secure payment · 12-month membership
+                  </p>
+                </div>
               </div>
-
-              <div className="my-6 border-t border-gray-800" />
-
-              {/* Important Disclaimer */}
-              <div>
-                <p className="text-sm font-bold leading-5 text-red-500">
-                  Chronic disease treatment programmes are not included.
-                </p>
-
-                <p className="mt-2 text-sm leading-6 text-gray-400">
-                  For personalised chronic-care assessment, choose Virtual OPD
-                  at ₹6,500/month.
-                </p>
-              </div>
-
-              {/* CTA Button */}
-              <ProductCheckoutButton
-                items={[
-                  { productId: "premium-health-membership", quantity: 1 },
-                ]}
-                buttonLabel="Become a Member – ₹999"
-              />
             </div>
           </section>
         </>

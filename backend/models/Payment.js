@@ -96,6 +96,11 @@ const paymentSchema = new mongoose.Schema(
       },
     ],
 
+    couponCode: {
+      type: String,
+      trim: true,
+    },
+
     planName: {
       type: String,
       required: true,

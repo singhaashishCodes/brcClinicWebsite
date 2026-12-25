@@ -43,6 +43,7 @@ export interface CreateProductOrderRequest {
   phone: string;
   email?: string;
   shippingAddress: string;
+  couponCode?: string;
   items: Array<{
     productId: string;
     quantity: number;

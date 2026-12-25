@@ -9,6 +9,7 @@ import {
   useVerifyProductPaymentMutation,
 } from "@/app/libs/redux/features/api/paymentApi";
 import { clearCart } from "@/app/libs/redux/features/cart/cartSlice";
+import { applyProductCoupon } from "@/app/libs/productCoupons";
 import { toast } from "./ToastProvider";
 
 interface ProductCheckoutButtonProps {
@@ -45,16 +46,27 @@ export default function ProductCheckoutButton({
   const [patientName, setPatientName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [shippingAddress, setShippingAddress] = useState("");
- const checkoutTitle = items.some(
-  (item) => item.productId === "doctor-consultation"
-)
-  ? "Consultation Checkout"
-  : items.some(
-      (item) => item.productId === "premium-health-membership"
-    )
-  ? "Premium Membership Checkout"
-  : "Product Checkout";
+  const [checkoutDetail, setCheckoutDetail] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    originalPrice: number;
+    discountedPrice: number;
+  } | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const isMembership = items.some(
+    (item) => item.productId === "premium-health-membership"
+  );
+  const isConsultation = items.some(
+    (item) => item.productId === "doctor-consultation"
+  );
+  const checkoutTitle = isConsultation
+    ? "Consultation Checkout"
+    : items.some(
+        (item) => item.productId === "premium-health-membership"
+      )
+    ? "Premium Membership Checkout"
+    : "Product Checkout";
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -71,7 +83,8 @@ export default function ProductCheckoutButton({
         patientName: patientName.trim(),
         phone: phone.trim(),
         email: email.trim() || undefined,
-        shippingAddress: shippingAddress.trim(),
+        shippingAddress: checkoutDetail.trim(),
+        couponCode: appliedCoupon?.code,
         items,
       }).unwrap();
 
@@ -231,18 +244,73 @@ export default function ProductCheckoutButton({
             </label>
 
             <label className="block text-sm font-medium text-slate-700">
-              Complete Address
+              {isConsultation ? "Health Concern" : "Complete Address"}
               <textarea
-                value={shippingAddress}
-                onChange={(event) => setShippingAddress(event.target.value)}
-                autoComplete="street-address"
+                value={checkoutDetail}
+                onChange={(event) => setCheckoutDetail(event.target.value)}
+                autoComplete={isConsultation ? "off" : "street-address"}
                 maxLength={500}
                 rows={3}
                 required
-                placeholder="House/flat, street, area, city, state and PIN code"
+                placeholder={
+                  isConsultation
+                    ? "Briefly describe your main health concern"
+                    : "House/flat, street, area, city, state and PIN code"
+                }
                 className="mt-1 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               />
             </label>
+
+            {isMembership && (
+              <div>
+                <label className="block text-sm font-medium text-slate-700">
+                  Coupon code
+                  <div className="mt-1 flex gap-2">
+                    <input
+                      type="text"
+                      value={couponInput}
+                      onChange={(event) => {
+                        setCouponInput(event.target.value);
+                        setAppliedCoupon(null);
+                        setCouponError("");
+                      }}
+                      maxLength={40}
+                      autoCapitalize="characters"
+                      className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2.5 uppercase outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                      placeholder="Enter coupon code"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const coupon = applyProductCoupon(
+                          couponInput,
+                          items.map((item) => item.productId)
+                        );
+                        setAppliedCoupon(coupon);
+                        setCouponError(
+                          coupon ? "" : "This coupon code is invalid."
+                        );
+                      }}
+                      className="rounded-lg border border-blue-700 px-4 py-2 font-semibold text-blue-700 transition hover:bg-blue-50"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                </label>
+                {couponError && (
+                  <p role="alert" className="mt-2 text-sm text-red-700">
+                    {couponError}
+                  </p>
+                )}
+                {appliedCoupon && (
+                  <p className="mt-2 text-sm font-medium text-green-700">
+                    {appliedCoupon.code} applied: ₹
+                    {appliedCoupon.originalPrice.toLocaleString("en-IN")} → ₹
+                    {appliedCoupon.discountedPrice.toLocaleString("en-IN")}
+                  </p>
+                )}
+              </div>
+            )}
 
             {error && (
               <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">

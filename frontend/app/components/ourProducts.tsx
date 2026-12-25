@@ -18,6 +18,7 @@ export const products = [
     highlights: ["Traditional Herbs", "Easy to Prepare", "Convenient Daily Use"],
     link: "/products/detox-kadha",
     label: "HERBAL WELLNESS",
+    weight:"100gm"
   },
   {
     id: "neem-powder",
@@ -30,6 +31,7 @@ export const products = [
     highlights: ["Quality Neem Leaves", "Plant Based", "No Artificial Additives"],
     link: "/products/neem-powder",
     label: "NATURAL WELLNESS",
+    weight:"200gm"
   },
 ];
 
@@ -54,7 +56,7 @@ export default function OurProducts() {
         </div>
 
         {/* PRODUCT CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-2xl mx-auto ">
           {products.map((product) => (
             <div
               key={product.id}
@@ -66,8 +68,8 @@ export default function OurProducts() {
                   src={product.image}
                   alt={product.name}
                   fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-fit p-3 group-hover:scale-105 transition-transform duration-500 rounded-md"
+                  sizes="(max-width: 400px) 100vw, 50vw"
+                  className="object-cover p-3 group-hover:scale-105 transition-transform duration-500 rounded-md"
                 />
 
                 <span className="absolute top-3 left-3 bg-white text-blue-800 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-wider shadow-sm">
@@ -102,6 +104,9 @@ export default function OurProducts() {
                   ))}
                 </div>
 
+                <p className="text-gray-800 font-bold flex justify-end text-sm leading-relaxed ">
+                  {product.weight}
+                </p>
                 {/* PRICE */}
                 {product.price > 0 && (
                   <p className="text-blue-950 font-bold text-lg mt-4">

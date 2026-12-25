@@ -1,10 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CalendarCheck, MessageCircle } from "lucide-react";
 
 const whatsappUrl =
   "https://wa.me/919256779372?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Dr.%20BRC%20Clinic.";
 
 export default function FloatingWhatsApp() {
+  const pathname = usePathname();
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return null;
+  }
+
   return (
     <div className="bg-dark-500">
       <div className="fixed inset-x-4 bottom-1 z-[60] flex gap-3 sm:hidden">

@@ -27,7 +27,7 @@ export default function Hero() {
 
           {/* INTRODUCTION */}
           <p className="text-gray-600 text-base md:text-md leading-relaxed max-w-xl">
-            At <strong className="text-blue-950">DR BRC Clinic</strong>,
+            At <strong className="text-blue-950">Dr BRC Clinic</strong>,
             we believe that the best place to heal is your home.
             Our approach focuses on lifestyle-based wellness,
             personalized guidance and natural healing practices

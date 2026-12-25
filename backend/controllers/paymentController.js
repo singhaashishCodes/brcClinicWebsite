@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const razorpay = require("../config/razorpay");
 const getProductRazorpay = require("../config/productRazorpay");
 const Payment = require("../models/Payment");
+const { applyProductCoupon } = require("../utils/productCoupons");
 
 // Fixed plans: Never accept price from frontend
 const PLANS = {
@@ -27,7 +28,7 @@ const PLANS = {
    essential: {
     name: "Essential Care Plan",
     duration: 5,
-    amount: 1000,
+    amount: 1600,
   },
 };
 
@@ -46,7 +47,7 @@ const PRODUCTS = {
   },
    "premium-health-membership": {
      name: "Premium Health Membership (Annual)",
-     amount: 999,
+     amount: 6000,
    },
 };
 
@@ -370,7 +371,14 @@ exports.createProductOrder = async (req, res) => {
       });
     }
 
-    const { patientName, phone, email, shippingAddress, items } = req.body;
+    const {
+      patientName,
+      phone,
+      email,
+      shippingAddress,
+      couponCode,
+      items,
+    } = req.body;
     if (
       typeof patientName !== "string" ||
       !patientName.trim() ||
@@ -416,11 +424,22 @@ exports.createProductOrder = async (req, res) => {
       });
     }
 
-    const amount = products.reduce(
+    const couponResult = applyProductCoupon(products, couponCode);
+    if (!couponResult) {
+      return res.status(400).json({
+        success: false,
+        message: "The coupon code is invalid or does not apply to these products.",
+      });
+    }
+
+    const pricedProducts = couponResult.products;
+    const amount = pricedProducts.reduce(
       (total, product) => total + product.unitPrice * product.quantity,
       0
     );
-    const productNames = products.map((product) => product.name).join(", ");
+    const productNames = pricedProducts
+      .map((product) => product.name)
+      .join(", ");
     const order = await productRazorpay.client.orders.create({
       amount: amount * 100,
       currency: "INR",
@@ -429,6 +448,9 @@ exports.createProductOrder = async (req, res) => {
         patientName: patientName.trim(),
         phone: phone.trim(),
         products: productNames.slice(0, 250),
+        ...(couponResult.couponCode
+          ? { couponCode: couponResult.couponCode }
+          : {}),
       },
     });
 
@@ -441,7 +463,8 @@ exports.createProductOrder = async (req, res) => {
       recordType: "product",
       gatewayAccount: "products",
       planName: productNames,
-      products,
+      products: pricedProducts,
+      couponCode: couponResult.couponCode,
       amount,
       razorpayOrderId: order.id,
       paymentStatus: "pending",

@@ -32,7 +32,7 @@ const services = [
 
 export default function OurServices() {
   return (
-    <section className="py-12 px-6 bg-slate-50">
+    <section className="py-2 px-6 bg-slate-50">
       <div className="max-w-7xl mx-auto">
 
         {/* SECTION HEADING */}

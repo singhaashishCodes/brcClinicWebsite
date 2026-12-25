@@ -94,6 +94,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
+    
+
       {/* Intro */}
       <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
@@ -137,7 +139,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Services */}
-      <section className="bg-slate-50 px-6 py-20">
+      <section className="bg-slate-50 px-6 ">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <p className="font-semibold uppercase tracking-widest text-teal-700">

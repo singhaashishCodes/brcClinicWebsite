@@ -56,6 +56,17 @@ const productDetails: Record<string, ProductDetail> = {
           "Rich in Natural Antioxidants",
         ],
       },
+      {
+        title: "Product Information",
+        points: [
+          "Product Name: Dr. BRC Clinic Neem Leaves Powder",
+          "Category: Herbal Wellness Beverage",
+          "Form: Neem Leaves Powder",
+          "Usage: As directed on the product packaging",
+          "Storage: Store in a cool, dry place away from direct sunlight.",
+          "Weight: 200 grams",
+        ],
+      },
     ],
   },
   "detox-kadha": {
@@ -109,6 +120,7 @@ const productDetails: Record<string, ProductDetail> = {
           "Form: Herbal Kadha",
           "Usage: As directed on the product packaging",
           "Storage: Store in a cool, dry place away from direct sunlight.",
+          "Weight: 100 grams",
         ],
       },
     ],

@@ -60,16 +60,17 @@ export  const homeSteps = [
 ];
 
 export const consultationSteps = [
-  {
-    title: "Pay Consultation Fee",
-    description:
-      "Pay the one-time consultation fee of ₹299 to confirm your booking.",
-  },
-  {
-    title: "Submit Your Details",
-    description:
-      "After successful payment, fill out the consultation form and share your basic health details, symptoms and medical reports, if available.",
-  },
+ {
+  title: "Submit Your Health Details",
+  description:
+    "Enter your basic details and briefly describe your health concerns and symptoms.",
+},
+{
+  title: "Pay Consultation Fee",
+  description:
+    "Pay the one-time consultation fee of ₹299 securely to confirm your booking.",
+},
+  
   {
     title: "Receive a Consultation Call",
     description:
