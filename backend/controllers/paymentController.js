@@ -1,4 +1,3 @@
-
 const crypto = require("crypto");
 
 const razorpay = require("../config/razorpay");
@@ -11,47 +10,47 @@ const PLANS = {
   starter: {
     name: "Starter Care Plan",
     duration: 15,
-    amount: 1,
+    amount: 4000,
   },
 
   guided: {
     name: "Guided Care Plan",
     duration: 30,
-    amount: 1,
+    amount: 6500,
   },
 
   complete: {
     name: "Complete Care Plan",
     duration: 60,
-    amount: 1,
+    amount: 11500,
   },
    essential: {
     name: "Essential Care Plan",
     duration: 5,
-    amount: 1,
+    amount: 1600,
   },
 };
 
 const PRODUCTS = {
   "detox-kadha": {
     name: "Detox Kadha",
-    amount: 1,
+    amount: 499,
   },
   "neem-powder": {
     name: "Neem Leaves Powder",
-    amount: 1,
+    amount: 499,
   },
    "doctor-consultation": {
     name: "Doctor Consultation",
-    amount: 1,
+    amount: 299,
   },
    "premium-health-membership": {
      name: "Premium Health Membership (Annual)",
-     amount: 1,
+     amount: 6000,
    },
    "premium-health-membership-quarterly": {
      name: "Premium Health Membership (Quarterly)",
-     amount: 1,
+     amount: 3000,
    },
 };
 

@@ -415,6 +415,7 @@ export default async function ServicePage({
       {/* SERVICE 3: HEALTH CLUB */}
     
 
+
 {id === "3" && (
   <>
     {/* COUPON MARQUEE */}
@@ -440,7 +441,6 @@ export default async function ServicePage({
 
     {/* MEMBERSHIP SECTION */}
     <section className="bg-gradient-to-b from-[#F6FAFC] to-white px-3 py-5 sm:px-5">
-
       {/* SECTION HEADER */}
       <div className="mx-auto mb-5 max-w-3xl text-center">
         <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-700">
@@ -462,15 +462,13 @@ export default async function ServicePage({
 
         {/* ANNUAL MEMBERSHIP */}
         <div className="relative flex flex-col overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-
           <div className="h-1 bg-teal-600" />
 
           <div className="flex flex-1 flex-col p-4 sm:p-5">
-
             {/* PLAN HEADER */}
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                Individual Annual Plan
+                Individual Annual Plan (12 months)
               </span>
 
               <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700">
@@ -488,7 +486,6 @@ export default async function ServicePage({
 
             {/* ANNUAL PRICE */}
             <div className="mt-4 rounded-xl border border-dashed border-teal-500 bg-[#F0FAF9] p-3 text-center">
-
               <div className="flex items-center justify-center gap-2">
                 <span className="text-lg font-semibold text-slate-400 line-through">
                   ₹6,000
@@ -507,6 +504,11 @@ export default async function ServicePage({
 
               <p className="mt-0.5 text-xs text-slate-500">
                 Per person / 12 months
+              </p>
+
+              {/* PER DAY COST */}
+              <p className="mt-1 text-sm font-bold text-teal-700">
+                Just ₹13 per day
               </p>
 
               {/* COUPON */}
@@ -580,21 +582,18 @@ export default async function ServicePage({
             <p className="mt-2 text-center text-xs text-slate-400">
               Secure payment · 12-month membership
             </p>
-
           </div>
         </div>
 
         {/* QUARTERLY MEMBERSHIP */}
         <div className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-
           <div className="h-1 bg-[#102D50]" />
 
           <div className="flex flex-1 flex-col p-4 sm:p-5">
-
             {/* PLAN HEADER */}
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                Individual Quarterly Plan
+                Individual Quarterly Plan (3 months)
               </span>
 
               <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
@@ -612,7 +611,6 @@ export default async function ServicePage({
 
             {/* QUARTERLY PRICE */}
             <div className="mt-4 rounded-xl border border-dashed border-teal-500 bg-[#F0FAF9] p-3 text-center">
-
               <div className="flex items-center justify-center gap-2">
                 <span className="text-lg font-semibold text-slate-400 line-through">
                   ₹3,000
@@ -631,6 +629,11 @@ export default async function ServicePage({
 
               <p className="mt-0.5 text-xs text-slate-500">
                 Per person / 3 months
+              </p>
+
+              {/* PER DAY COST */}
+              <p className="mt-1 text-sm font-bold text-teal-700">
+                Just ₹22 per day
               </p>
 
               {/* COUPON */}
@@ -704,7 +707,6 @@ export default async function ServicePage({
             <p className="mt-2 text-center text-xs text-slate-400">
               Secure payment · 3-month membership
             </p>
-
           </div>
         </div>
 
@@ -712,6 +714,7 @@ export default async function ServicePage({
     </section>
   </>
 )}
+
 
     </main>
   );
