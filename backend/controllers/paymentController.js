@@ -11,43 +11,47 @@ const PLANS = {
   starter: {
     name: "Starter Care Plan",
     duration: 15,
-    amount: 4000,
+    amount: 1,
   },
 
   guided: {
     name: "Guided Care Plan",
     duration: 30,
-    amount: 6500,
+    amount: 1,
   },
 
   complete: {
     name: "Complete Care Plan",
     duration: 60,
-    amount: 11500,
+    amount: 1,
   },
    essential: {
     name: "Essential Care Plan",
     duration: 5,
-    amount: 1600,
+    amount: 1,
   },
 };
 
 const PRODUCTS = {
   "detox-kadha": {
     name: "Detox Kadha",
-    amount: 499,
+    amount: 1,
   },
   "neem-powder": {
     name: "Neem Leaves Powder",
-    amount: 499,
+    amount: 1,
   },
    "doctor-consultation": {
     name: "Doctor Consultation",
-    amount: 299,
+    amount: 1,
   },
    "premium-health-membership": {
      name: "Premium Health Membership (Annual)",
-     amount: 6000,
+     amount: 1,
+   },
+   "premium-health-membership-quarterly": {
+     name: "Premium Health Membership (Quarterly)",
+     amount: 1,
    },
 };
 

@@ -1,7 +1,13 @@
 const PRODUCT_COUPONS = {
   BRC1000: {
-    eligibleProductId: "premium-health-membership",
-    discountedPrice: 5000,
+    products: {
+      "premium-health-membership": {
+        discountedPrice: 4999,
+      },
+      "premium-health-membership-quarterly": {
+        discountedPrice: 1999,
+      },
+    },
   },
 };
 
@@ -16,19 +22,22 @@ function applyProductCoupon(products, code) {
 
   const couponCode = code.trim().toUpperCase();
   const coupon = PRODUCT_COUPONS[couponCode];
-  if (
-    !coupon ||
-    !products.some(
-      (product) => product.productId === coupon.eligibleProductId
-    )
-  ) {
+  if (!coupon) {
+    return null;
+  }
+
+  const eligibleProductIds = Object.keys(coupon.products);
+  if (!products.some((product) => eligibleProductIds.includes(product.productId))) {
     return null;
   }
 
   return {
     products: products.map((product) =>
-      product.productId === coupon.eligibleProductId
-        ? { ...product, unitPrice: coupon.discountedPrice }
+      coupon.products[product.productId]
+        ? {
+            ...product,
+            unitPrice: coupon.products[product.productId].discountedPrice,
+          }
         : product
     ),
     couponCode,

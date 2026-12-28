@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import {
@@ -55,16 +56,16 @@ export default function ProductCheckoutButton({
   } | null>(null);
   const [couponError, setCouponError] = useState("");
   const isMembership = items.some(
-    (item) => item.productId === "premium-health-membership"
+    (item) =>
+      item.productId === "premium-health-membership" ||
+      item.productId === "premium-health-membership-quarterly"
   );
   const isConsultation = items.some(
     (item) => item.productId === "doctor-consultation"
   );
   const checkoutTitle = isConsultation
     ? "Consultation Checkout"
-    : items.some(
-        (item) => item.productId === "premium-health-membership"
-      )
+    : isMembership
     ? "Premium Membership Checkout"
     : "Product Checkout";
 
@@ -170,7 +171,8 @@ export default function ProductCheckoutButton({
         {buttonLabel}
       </button>
 
-      {isOpen && (
+      {isOpen &&
+        createPortal(
         <div
           className="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 p-4"
           role="dialog"
@@ -326,7 +328,8 @@ export default function ProductCheckoutButton({
               {loading ? "Preparing secure payment..." : "Continue to Razorpay"}
             </button>
           </form>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

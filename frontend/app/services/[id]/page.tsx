@@ -413,114 +413,306 @@ export default async function ServicePage({
       )}
 
       {/* SERVICE 3: HEALTH CLUB */}
-      {id === "3" && (
-        <>
-          <section className="bg-[#F6FAFC] px-6 py-2 border-t border-slate-200 shadow-sm hover:shadow-md transition duration-300 hover:scale-[1.01]">
+    
 
-            <div className="mx-auto max-w-md">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
-                 <section
-                    aria-label="Membership coupon promotion"
-                    className="bg-amber-400 px-4 py-3 font-semibold text-[#102D50]"
-                  >
-                    <marquee
-                      aria-hidden="true"
-                      behavior="scroll"
-                      direction="left"
-                      scrollAmount={6}
-                    >
-                      Use coupon code BRC1000 to save ₹1,000 on membership — for the first
-                      200 members!
-                    </marquee>
-                    <p className="sr-only">
-                      Use coupon code BRC1000 to save ₹1,000 on membership, for the first
-                      200 members.
-                    </p>
-                  </section>
-                {/* HEADER */}
-                <div className="border-b border-slate-100 p-7 text-center">
-                  <span className="inline-block rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold text-blue-700">
-                    Individual Annual Plan
-                  </span>
+{id === "3" && (
+  <>
+    {/* COUPON MARQUEE */}
+    <section
+      aria-label="Membership coupon promotion"
+      className="overflow-hidden bg-amber-400 px-3 py-2 font-semibold text-[#102D50]"
+    >
+      <marquee
+        aria-hidden="true"
+        behavior="scroll"
+        direction="left"
+        scrollAmount={5}
+      >
+        ✨ Use coupon code BRC1000 to save ₹1,000 on membership — for the
+        first 200 members! ✨
+      </marquee>
 
-                  <h2 className="mt-2 text-2xl font-bold text-[#102D50]">
-                    Premium Health Membership
-                  </h2>
+      <p className="sr-only">
+        Use coupon code BRC1000 to save ₹1,000 on membership, for the
+        first 200 members.
+      </p>
+    </section>
 
-                  <p className=" text-sm text-slate-500">
-                    Your partner in everyday health and wellness.
-                  </p>
+    {/* MEMBERSHIP SECTION */}
+    <section className="bg-gradient-to-b from-[#F6FAFC] to-white px-3 py-5 sm:px-5">
 
-                  {/* PRICE */}
-                  <div className="mt-1">
-                    <p className="text-4xl font-extrabold text-[#087F8C]">
-                      ₹6000
-                    </p>
-                    <p className="mt-1 text-sm text-slate-500">
-                      Per person / 12 months
-                    </p>
-                  </div>
-                </div>
+      {/* SECTION HEADER */}
+      <div className="mx-auto mb-5 max-w-3xl text-center">
+        <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-700">
+          Special Membership Offer
+        </span>
 
-                 
+        <h2 className="mt-2 text-2xl font-bold text-[#102D50] sm:text-3xl">
+          Choose Your Health Membership
+        </h2>
 
-                {/* BENEFITS */}
-                <div className="px-7">
-                  <h3 className="mb-5 text-base font-bold text-[#102D50]">
-                    Membership Benefits
-                  </h3>
+        <p className="mt-1 text-sm leading-5 text-slate-500">
+          Take a step towards better health and wellness with our
+          exclusive membership plans.
+        </p>
+      </div>
 
-                  <ul className="space-y-4">
-                    {[
-                      "Unlimited acute-problem consultations",
-                      "General diet recommendations",
-                      "Personal circadian chart",
-                      "Free health education e-books",
-                      "Educational resources covering 150+ health conditions",
-                      "Latest health education and updates",
-                      "Health information learning techniques",
-                    ].map((benefit, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <CheckCircle2
-                          size={18}
-                          className="mt-0.5 shrink-0 text-teal-600"
-                        />
-                        <span className="text-sm leading-6 text-slate-600">
-                          {benefit}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+      {/* MEMBERSHIP CARDS */}
+      <div className="mx-auto grid max-w-4xl grid-cols-1 items-stretch gap-4 md:grid-cols-2">
 
-                  {/* DISCLAIMER */}
-                  <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-4">
-                    <p className="text-sm font-semibold text-amber-800">
-                      Important Information
-                    </p>
-                    <p className=" text-sm leading-6 text-slate-600">
-                      Chronic disease treatment programmes are not included. 
-                    </p>
-                  </div>
+        {/* ANNUAL MEMBERSHIP */}
+        <div className="relative flex flex-col overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-                  {/* CTA */}
-                  <div className="">
-                    <ProductCheckoutButton
-                      items={[
-                        { productId: "premium-health-membership", quantity: 1 },
-                      ]}
-                      buttonLabel="Become a Member – ₹6000"
-                    />
-                  </div>
+          <div className="h-1 bg-teal-600" />
 
-                  <p className="m-3 text-center text-xs text-slate-400">
-                    Secure payment · 12-month membership
-                  </p>
-                </div>
+          <div className="flex flex-1 flex-col p-4 sm:p-5">
+
+            {/* PLAN HEADER */}
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                Individual Annual Plan
+              </span>
+
+              <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700">
+                Best Value
+              </span>
+            </div>
+
+            <h3 className="text-xl font-bold text-[#102D50]">
+              Premium Health Membership
+            </h3>
+
+            <p className="mt-1 text-sm leading-5 text-slate-500">
+              Your partner in everyday health and wellness.
+            </p>
+
+            {/* ANNUAL PRICE */}
+            <div className="mt-4 rounded-xl border border-dashed border-teal-500 bg-[#F0FAF9] p-3 text-center">
+
+              <div className="flex items-center justify-center gap-2">
+                <span className="text-lg font-semibold text-slate-400 line-through">
+                  ₹6,000
+                </span>
+
+                <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-bold text-green-700">
+                  SAVE ₹1,001
+                </span>
+              </div>
+
+              <div className="mt-0.5">
+                <span className="text-3xl font-extrabold text-[#087F8C]">
+                  ₹4,999
+                </span>
+              </div>
+
+              <p className="mt-0.5 text-xs text-slate-500">
+                Per person / 12 months
+              </p>
+
+              {/* COUPON */}
+              <div className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-dashed border-teal-400 bg-white p-2">
+                <span className="text-xs text-slate-500">
+                  Coupon:
+                </span>
+
+                <span className="text-sm font-bold tracking-wider text-teal-700">
+                  BRC1000
+                </span>
+
+                <CheckCircle2 size={15} className="text-teal-600" />
               </div>
             </div>
-          </section>
-        </>
-      )}
+
+            {/* BENEFITS */}
+            <div className="mt-4 flex-1">
+              <h4 className="mb-3 text-sm font-bold text-[#102D50]">
+                Membership Benefits
+              </h4>
+
+              <ul className="space-y-2.5">
+                {[
+                  "Unlimited acute-problem consultations",
+                  "General diet recommendations",
+                  "Personal circadian chart",
+                  "Free health education e-books",
+                  "Educational resources covering 150+ health conditions",
+                  "Latest health education and updates",
+                  "Health information learning techniques",
+                ].map((benefit, index) => (
+                  <li key={index} className="flex items-start gap-2">
+                    <CheckCircle2
+                      size={17}
+                      className="mt-0.5 shrink-0 text-teal-600"
+                    />
+
+                    <span className="text-sm leading-5 text-slate-600">
+                      {benefit}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* DISCLAIMER */}
+            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="text-sm font-bold text-amber-800">
+                Important Information
+              </p>
+
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                Chronic disease treatment programmes are not included.
+              </p>
+            </div>
+
+            {/* CTA */}
+            <div className="mt-4">
+              <ProductCheckoutButton
+                items={[
+                  {
+                    productId: "premium-health-membership",
+                    quantity: 1,
+                  },
+                ]}
+                buttonLabel="Become a Member – ₹4,999"
+              />
+            </div>
+
+            <p className="mt-2 text-center text-xs text-slate-400">
+              Secure payment · 12-month membership
+            </p>
+
+          </div>
+        </div>
+
+        {/* QUARTERLY MEMBERSHIP */}
+        <div className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+          <div className="h-1 bg-[#102D50]" />
+
+          <div className="flex flex-1 flex-col p-4 sm:p-5">
+
+            {/* PLAN HEADER */}
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                Individual Quarterly Plan
+              </span>
+
+              <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                Limited Offer
+              </span>
+            </div>
+
+            <h3 className="text-xl font-bold text-[#102D50]">
+              Premium Health Membership
+            </h3>
+
+            <p className="mt-1 text-sm leading-5 text-slate-500">
+              Your partner in everyday health and wellness.
+            </p>
+
+            {/* QUARTERLY PRICE */}
+            <div className="mt-4 rounded-xl border border-dashed border-teal-500 bg-[#F0FAF9] p-3 text-center">
+
+              <div className="flex items-center justify-center gap-2">
+                <span className="text-lg font-semibold text-slate-400 line-through">
+                  ₹3,000
+                </span>
+
+                <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-bold text-green-700">
+                  SAVE ₹1,001
+                </span>
+              </div>
+
+              <div className="mt-0.5">
+                <span className="text-3xl font-extrabold text-[#087F8C]">
+                  ₹1,999
+                </span>
+              </div>
+
+              <p className="mt-0.5 text-xs text-slate-500">
+                Per person / 3 months
+              </p>
+
+              {/* COUPON */}
+              <div className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-dashed border-teal-400 bg-white p-2">
+                <span className="text-xs text-slate-500">
+                  Coupon:
+                </span>
+
+                <span className="text-sm font-bold tracking-wider text-teal-700">
+                  BRC1000
+                </span>
+
+                <CheckCircle2 size={15} className="text-teal-600" />
+              </div>
+            </div>
+
+            {/* BENEFITS */}
+            <div className="mt-4 flex-1">
+              <h4 className="mb-3 text-sm font-bold text-[#102D50]">
+                Membership Benefits
+              </h4>
+
+              <ul className="space-y-2.5">
+                {[
+                  "Unlimited acute-problem consultations",
+                  "General diet recommendations",
+                  "Personal circadian chart",
+                  "Health & Home Remedies Book",
+                  "Join interactive sessions on health, nutrition and wellness.",
+                  "Enjoy special discounts on every eligible product purchase.",
+                  "Complimentary book on preventive health and natural remedies.",
+                ].map((benefit, index) => (
+                  <li key={index} className="flex items-start gap-2">
+                    <CheckCircle2
+                      size={17}
+                      className="mt-0.5 shrink-0 text-teal-600"
+                    />
+
+                    <span className="text-sm leading-5 text-slate-600">
+                      {benefit}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* DISCLAIMER */}
+            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="text-sm font-bold text-amber-800">
+                Important Information
+              </p>
+
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                Chronic disease treatment programmes are not included.
+              </p>
+            </div>
+
+            {/* CTA */}
+            <div className="mt-4">
+              <ProductCheckoutButton
+                items={[
+                  {
+                    productId: "premium-health-membership-quarterly",
+                    quantity: 1,
+                  },
+                ]}
+                buttonLabel="Become a Member – ₹1,999"
+              />
+            </div>
+
+            <p className="mt-2 text-center text-xs text-slate-400">
+              Secure payment · 3-month membership
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </>
+)}
+
     </main>
   );
 }
